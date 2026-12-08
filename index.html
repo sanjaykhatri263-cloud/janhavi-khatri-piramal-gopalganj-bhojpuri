@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="author" content="Janhavi Khatri, Gandhi Fellowship" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta id="meta-theme-color" name="theme-color" content="#14091d" />
+  <title>सुरक्षित मातृत्व — गोपालगंज (KBC स्वास्थ्य मंच)</title>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM: GOPALGANJ MITHILA-UTSAV AURORA (DARK) & DAYLIGHT (LIGHT)
+       Culturally warm Sindoor-Magenta, Marigold-Gold, Peacock-Teal & Emerald
+       ========================================================================= */
+    :root {
+      --bg: #14091d;
+      --bg-mesh:
+        radial-gradient(circle at 15% 10%, rgba(245, 158, 11, 0.20), transparent 38%),
+        radial-gradient(circle at 86% 14%, rgba(225, 29, 72, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(20, 184, 166, 0.16), transparent 44%),
+        #14091d;
+      --surface: #1e102c;
+      --surface-2: #2a173d;
+      --surface-hover: #382050;
+      --glass: rgba(22, 10, 34, 0.90);
+      --border: rgba(251, 191, 36, 0.22);
+      --border-gold: rgba(251, 191, 36, 0.62);
+      --border-teal: rgba(45, 212, 191, 0.45);
+      --text: #fffbeb;
+      --text-soft: #e9d5ff;
+      --text-muted: #c4b5fd;
+
+      --gold: #fbbf24;
+      --gold-2: #f59e0b;
+      --gold-bg: rgba(251, 191, 36, 0.16);
+      --teal: #2dd4bf;
+      --teal-bg: rgba(45, 212, 191, 0.14);
+      --magenta: #f43f5e;
+      --magenta-bg: rgba(244, 63, 94, 0.16);
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.16);
+      --saffron: #fb923c;
+      --saffron-bg: rgba(251, 146, 60, 0.16);
+
+      --shadow: 0 18px 44px rgba(8, 2, 16, 0.64);
+      --shadow-sm: 0 6px 18px rgba(8, 2, 16, 0.36);
+      --svg-bg: #170b24;
+      --svg-grid: rgba(251, 191, 36, 0.20);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --font-sans: "Noto Sans Devanagari", "Kohinoor Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #fffaf2;
+      --bg-mesh:
+        radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.10), transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(13, 148, 136, 0.10), transparent 44%),
+        #fffaf2;
+      --surface: #ffffff;
+      --surface-2: #fef3c7;
+      --surface-hover: #fde68a;
+      --glass: rgba(255, 250, 242, 0.94);
+      --border: rgba(180, 83, 9, 0.18);
+      --border-gold: rgba(217, 119, 6, 0.58);
+      --border-teal: rgba(13, 148, 136, 0.45);
+      --text: #1c1917;
+      --text-soft: #44403c;
+      --text-muted: #78716c;
+
+      --gold: #d97706;
+      --gold-2: #b45309;
+      --gold-bg: rgba(217, 119, 6, 0.12);
+      --teal: #0d9488;
+      --teal-bg: rgba(13, 148, 136, 0.11);
+      --magenta: #e11d48;
+      --magenta-bg: rgba(225, 29, 72, 0.11);
+      --emerald: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.12);
+      --saffron: #ea580c;
+      --saffron-bg: rgba(234, 88, 12, 0.12);
+
+      --shadow: 0 12px 28px rgba(120, 53, 15, 0.10);
+      --shadow-sm: 0 4px 12px rgba(120, 53, 15, 0.06);
+      --svg-bg: #fffbeb;
+      --svg-grid: rgba(120, 53, 15, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; }
+
+    /* =========================================================================
+       ANIMATIONS (FESTIVE LOTUS AURA, LOCK PULSE, SHOCKWAVES, BEAM-IN)
+       ========================================================================= */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes lockPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.75); transform: scale(1); }
+      50% { box-shadow: 0 0 28px 6px rgba(251, 191, 36, 0.5); transform: scale(1.015); }
+    }
+    @keyframes correctFlash {
+      0% { transform: scale(0.98); }
+      45% { transform: scale(1.03); box-shadow: 0 0 32px rgba(52, 211, 153, 0.65); }
+      100% { transform: scale(1); }
+    }
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes mandalaOrbit {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes beamIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shockRing {
+      0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.8); }
+    }
+    @keyframes warmBorderFlow {
+      0%, 100% { border-color: rgba(251, 191, 36, 0.92); box-shadow: 0 0 24px rgba(251, 191, 36, 0.25), inset 0 0 24px rgba(244, 63, 94, 0.08); }
+      50% { border-color: rgba(244, 63, 94, 0.85); box-shadow: 0 0 30px rgba(244, 63, 94, 0.28), inset 0 0 28px rgba(251, 191, 36, 0.12); }
+    }
+
+    .svg-glow { animation: glowPulse 2.2s ease-in-out infinite; }
+    .svg-bob { animation: floatBob 2.8s ease-in-out infinite; }
+
+    /* FESTIVE MARIGOLD & LOTUS CANVAS BACKDROP + VFX OVERLAY */
+    #festive-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.85;
+    }
+    html[data-theme="light"] #festive-bg-canvas { opacity: 0.38; }
+
+    .vfx-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 115;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .vfx-flash::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      opacity: 0;
+    }
+    .vfx-flash.burst-lock {
+      opacity: 1;
+      background: radial-gradient(circle at center, rgba(251, 191, 36, 0.25), rgba(244, 63, 94, 0.12) 50%, transparent 75%);
+    }
+    .vfx-flash.burst-lock::after { border-color: #fbbf24; box-shadow: 0 0 36px #fbbf24; animation: shockRing 0.85s ease-out forwards; }
+    .vfx-flash.burst-correct {
+      opacity: 1;
+      background: radial-gradient(circle at center, rgba(52, 211, 153, 0.28), rgba(251, 191, 36, 0.16) 50%, transparent 76%);
+    }
+    .vfx-flash.burst-correct::after { border-color: #34d399; box-shadow: 0 0 42px #fbbf24; animation: shockRing 0.9s ease-out forwards; }
+    .vfx-flash.burst-wrong {
+      opacity: 1;
+      background: radial-gradient(circle at center, rgba(244, 63, 94, 0.24), transparent 74%);
+    }
+    .vfx-flash.burst-wrong::after { border-color: #f43f5e; box-shadow: 0 0 36px #f43f5e; animation: shockRing 0.85s ease-out forwards; }
+    .vfx-flash.burst-lifeline {
+      opacity: 1;
+      background: radial-gradient(circle at center, rgba(45, 212, 191, 0.26), rgba(251, 191, 36, 0.18) 52%, transparent 76%);
+    }
+    .vfx-flash.burst-lifeline::after { border-color: #2dd4bf; box-shadow: 0 0 42px #fbbf24; animation: shockRing 0.85s ease-out forwards; }
+
+    /* =========================================================================
+       SLIM 58px TOP BAR
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 58px;
+      padding: 0 14px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .menu-trigger {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .menu-trigger:hover { background: var(--gold); color: #14091d; }
+
+    .brand-lockup { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f43f5e, #fbbf24);
+      color: #fff;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.45);
+    }
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-name span { color: var(--gold); }
+
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .hud-gold { color: var(--gold); background: var(--gold-bg); border-color: rgba(251, 191, 36, 0.45); }
+    .hud-teal { color: var(--teal); background: var(--teal-bg); border-color: rgba(45, 212, 191, 0.4); }
+
+    .icon-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+    .icon-pill:hover { border-color: var(--gold); background: var(--surface-hover); }
+    .icon-pill.muted { opacity: 0.48; }
+    .icon-pill.speaking {
+      border-color: var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.6);
+      animation: lockPulse 1s ease infinite;
+    }
+
+    /* =========================================================================
+       SLIDE-OUT NAVIGATION DRAWER
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 18, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 296px;
+      max-width: 86vw;
+      background: var(--surface);
+      border-right: 1.5px solid var(--border-gold);
+      box-shadow: var(--shadow);
+      z-index: 90;
+      transform: translateX(-104%);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-menu { display: flex; flex-direction: column; gap: 7px; }
+    .drawer-item {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-soft);
+      padding: 13px 14px;
+      border-radius: 13px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+    .drawer-item:hover { background: var(--surface-2); color: var(--text); }
+    .drawer-item.active {
+      background: linear-gradient(135deg, var(--gold-bg), var(--magenta-bg));
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+    .drawer-item .di-left { display: flex; align-items: center; gap: 10px; }
+    .drawer-item .di-badge {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--teal);
+    }
+    .drawer-coach {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--magenta-bg), var(--gold-bg));
+      border: 1px solid var(--border-gold);
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+    .drawer-coach strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
+    /* =========================================================================
+       SPACIOUS MAIN WORKSPACE
+       ========================================================================= */
+    .workspace {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+    .view-section { display: none; animation: fadeSlide 0.24s ease; }
+    .view-section.active { display: block; }
+
+    /* Shared Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-hover); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #14091d;
+      border: none;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+    }
+    .btn-teal {
+      background: linear-gradient(135deg, #2dd4bf, #10b981);
+      color: #08201e;
+      border: none;
+      box-shadow: 0 6px 18px rgba(45, 212, 191, 0.30);
+    }
+    .btn-magenta {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #ffffff;
+      border: none;
+    }
+    .btn-rose { background: var(--magenta-bg); color: var(--magenta); border-color: rgba(244, 63, 94, 0.45); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .b-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(251,191,36,0.4); }
+    .b-teal { background: var(--teal-bg); color: var(--teal); border: 1px solid rgba(45,212,191,0.4); }
+    .b-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid rgba(52,211,153,0.4); }
+    .b-magenta { background: var(--magenta-bg); color: var(--magenta); border: 1px solid rgba(244,63,94,0.4); }
+    .b-saffron { background: var(--saffron-bg); color: var(--saffron); border: 1px solid rgba(251,146,60,0.4); }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--gold); color: var(--text); }
+    .chip.active { background: var(--gold-bg); color: var(--gold); border-color: var(--gold); }
+
+    .input-ctrl {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .input-ctrl:focus { border-color: var(--gold); }
+
+    /* =========================================================================
+       VIEW 1: KBC सुरक्षित मातृत्व हॉटसीट
+       ========================================================================= */
+    .kbc-grid {
+      display: grid;
+      grid-template-columns: 1fr 278px;
+      gap: 18px;
+      align-items: start;
+    }
+    .kbc-stage {
+      background: linear-gradient(180deg, rgba(30, 16, 44, 0.94), rgba(20, 9, 29, 0.97));
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow), inset 0 0 55px rgba(251, 191, 36, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .kbc-stage::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(251, 191, 36, 0.14) 36deg,
+        transparent 72deg,
+        rgba(244, 63, 94, 0.13) 144deg,
+        transparent 180deg,
+        rgba(45, 212, 191, 0.12) 252deg,
+        transparent 288deg
+      );
+      filter: blur(12px);
+      pointer-events: none;
+      animation: mandalaOrbit 22s linear infinite;
+      z-index: 0;
+    }
+    .kbc-stage > * { position: relative; z-index: 1; }
+    html[data-theme="light"] .kbc-stage { background: var(--surface); }
+    html[data-theme="light"] .kbc-stage::before { opacity: 0.25; }
+
+    .kbc-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lifeline-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .lifeline-btn {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-teal);
+      background: var(--teal-bg);
+      color: var(--teal);
+      font-size: 0.8rem;
+      font-weight: 800;
+      transition: all 0.16s ease;
+    }
+    .lifeline-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--gold-bg);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+    .lifeline-btn.used, .lifeline-btn:disabled {
+      opacity: 0.38;
+      text-decoration: line-through;
+      border-color: var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    /* Live Voice-Reactive Equalizer (Audio-Only Sync, Zero Dialogue Text) */
+    .voice-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(20, 9, 29, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      transition: all 0.2s ease;
+    }
+    html[data-theme="light"] .voice-eq { background: var(--surface-2); }
+    .voice-eq.live {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+    }
+    .voice-eq .eq-bar {
+      width: 3.5px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fbbf24, #f43f5e, #2dd4bf);
+      transition: height 0.06s linear;
+    }
+
+    .timer-ring {
+      width: 50px;
+      height: 50px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .timer-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .timer-num { font-size: 0.96rem; font-weight: 900; color: var(--gold); }
+    .timer-num.danger { color: var(--magenta); animation: glowPulse 0.6s infinite; }
+
+    .kbc-q-box {
+      background: linear-gradient(135deg, rgba(42, 23, 61, 0.94), rgba(26, 12, 38, 0.98));
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: warmBorderFlow 4.5s ease-in-out infinite;
+    }
+    html[data-theme="light"] .kbc-q-box {
+      background: linear-gradient(135deg, #fffbeb, #fff1f2);
+      animation: none;
+    }
+    .kbc-q-meta {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .kbc-q-text {
+      font-size: 1.24rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .kbc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .kbc-opt {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border-gold);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.18s ease;
+      animation: beamIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .kbc-opt:nth-child(1) { animation-delay: 0.04s; }
+    .kbc-opt:nth-child(2) { animation-delay: 0.10s; }
+    .kbc-opt:nth-child(3) { animation-delay: 0.16s; }
+    .kbc-opt:nth-child(4) { animation-delay: 0.22s; }
+    .kbc-opt:hover:not(:disabled) {
+      border-color: var(--teal);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.24);
+    }
+    .kbc-opt .opt-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .kbc-opt.locking {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.38), rgba(244, 63, 94, 0.22));
+      border-color: var(--gold);
+      animation: lockPulse 0.55s ease infinite;
+    }
+    .kbc-opt.correct {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+      animation: correctFlash 0.5s ease;
+    }
+    .kbc-opt.correct .opt-letter { background: var(--emerald); color: #0b1410; border-color: transparent; }
+    .kbc-opt.wrong {
+      background: var(--magenta-bg);
+      border-color: var(--magenta);
+      color: var(--magenta);
+      animation: wrongShake 0.4s ease;
+    }
+    .kbc-opt.wrong .opt-letter { background: var(--magenta); color: #fff; border-color: transparent; }
+    .kbc-opt.eliminated { opacity: 0.15; pointer-events: none; transform: scale(0.96); }
+
+    .intel-panel {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border-teal);
+      animation: fadeSlide 0.25s ease;
+    }
+    .intel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+    .callout {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      border: 1px solid var(--border);
+    }
+    .callout-title {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      margin-bottom: 4px;
+    }
+    .c-danger { background: var(--magenta-bg); border-color: rgba(244, 63, 94, 0.38); }
+    .c-danger .callout-title { color: var(--magenta); }
+    .c-safe { background: var(--emerald-bg); border-color: rgba(52, 211, 153, 0.38); }
+    .c-safe .callout-title { color: var(--emerald); }
+    .c-gold { background: var(--gold-bg); border-color: rgba(251, 191, 36, 0.42); }
+    .c-gold .callout-title { color: var(--gold); }
+    .c-teal { background: var(--teal-bg); border-color: rgba(45, 212, 191, 0.4); }
+    .c-teal .callout-title { color: var(--teal); }
+
+    /* Prize / Honor Ladder */
+    .kbc-ladder {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ladder-title {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ladder-list { display: flex; flex-direction: column-reverse; gap: 4px; }
+    .ladder-step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .ladder-step.safe { color: var(--text); font-weight: 900; border: 1px dashed rgba(251, 191, 36, 0.45); }
+    .ladder-step.passed { color: var(--emerald); background: var(--emerald-bg); }
+    .ladder-step.current {
+      background: linear-gradient(90deg, var(--gold), var(--saffron));
+      color: #14091d;
+      font-weight: 900;
+      transform: scale(1.03);
+      box-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Audience Poll */
+    .poll-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--teal);
+      animation: fadeSlide 0.25s ease;
+    }
+    .poll-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 110px;
+      margin-top: 10px;
+    }
+    .poll-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .poll-bar {
+      width: 36px;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(180deg, var(--gold), var(--magenta));
+      transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================================
+       VIEW 2: INTERACTIVE MATERNAL HEALTH LABS (4 VISUAL SIMULATORS)
+       ========================================================================= */
+    .lab-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .lab-stage {
+      background: var(--surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .lab-canvas {
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lab-canvas svg { width: 100%; height: auto; max-height: 330px; display: block; }
+    .lab-panel { display: flex; flex-direction: column; gap: 12px; }
+    .slider-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .metric-box .m-lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 800; }
+    .metric-box .m-val { font-size: 1.04rem; font-weight: 900; color: var(--gold); margin-top: 2px; }
+
+    .thali-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .food-pill {
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+    .food-pill.selected {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .food-pill.selected.warn {
+      background: var(--magenta-bg);
+      border-color: var(--magenta);
+      color: var(--magenta);
+    }
+
+    /* =========================================================================
+       VIEW 3: MYTH-BUSTER & SAFETY VAULT
+       ========================================================================= */
+    .vault-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .vault-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* =========================================================================
+       VIEW 4: GOPALGANJ EMERGENCY, SCHEMES & BIRTH CHECKLIST
+       ========================================================================= */
+    .emergency-hero {
+      background: linear-gradient(135deg, var(--magenta-bg), var(--gold-bg));
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .help-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .help-num { font-size: 1.8rem; font-weight: 900; color: var(--gold); line-height: 1.2; }
+
+    .check-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-top: 12px; }
+    .check-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.16s ease;
+    }
+    .check-item.done {
+      background: var(--emerald-bg);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    /* =========================================================================
+       VIEW 5: PRINT POSTER STUDIO
+       ========================================================================= */
+    .print-box {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+    #print-area { display: none; }
+
+    /* TOAST & CONFETTI */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 110;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+
+    @media (max-width: 920px) {
+      .kbc-grid { grid-template-columns: 1fr; }
+      .kbc-ladder { order: 2; }
+      .lab-stage { grid-template-columns: 1fr; padding: 16px; }
+    }
+    @media (max-width: 640px) {
+      .kbc-opts { grid-template-columns: 1fr; }
+      .intel-grid { grid-template-columns: 1fr; }
+      .kbc-q-text { font-size: 1.1rem; }
+      .hud-chip.hide-sm { display: none; }
+      .vault-grid { grid-template-columns: 1fr; }
+    }
+
+    .creator-credit {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    @media print {
+      @page { margin: 10mm; size: A4 portrait; }
+      body { background: #fff !important; color: #000 !important; }
+      .topbar, .workspace, .nav-drawer, .drawer-backdrop, .toast, #confetti-canvas, #festive-bg-canvas { display: none !important; }
+      #print-area { display: block !important; color: #000; font-family: Arial, sans-serif; }
+      #print-area * { color: #000 !important; background: transparent !important; }
+      .p-title { font-size: 16pt; font-weight: 900; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 10px; text-align: center; }
+      .p-box { border: 1.5px solid #000; padding: 8px 10px; margin-bottom: 10px; font-size: 10pt; }
+      .p-table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+      .p-table th, .p-table td { border: 1px solid #333; padding: 6px 8px; text-align: left; vertical-align: top; }
+      .p-table th { background: #eee !important; }
+    }
+  </style>
+</head>
+<body>  <canvas id="festive-bg-canvas"></canvas>
+  <div id="vfx-flash" class="vfx-flash"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- SLIM 58px TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" id="btn-menu" aria-label="मेनू खोलें">☰</button>
+      <div class="brand-lockup">
+        <div class="brand-logo">🤱</div>
+        <div class="brand-name">सुरक्षित मातृत्व <span>गोपालगंज</span></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="hud-chip hud-gold" id="hud-score">🏆 सम्मान: 0 अंक</span>
+      <span class="hud-chip hud-teal hide-sm" id="hud-badges">🌸 0 सीख</span>
+      <button type="button" class="icon-pill" id="btn-voice" title="भोजपुरी-हिंदी एंकर आवाज़ चालू/बंद">🎙️</button>
+      <button type="button" class="icon-pill" id="btn-sound" title="साउंड इफेक्ट्स चालू/बंद">🔊</button>
+      <button type="button" class="icon-pill" id="btn-theme" title="दिन/रात थीम बदलें">☀️</button>
+      <button type="button" class="icon-pill" id="btn-fs" title="फुलस्क्रीन">⛶</button>
+    </div>
+  </header>
+
+  <!-- SLIDE-OUT DRAWER MENU -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-label="मुख्य मेनू">
+    <div class="drawer-head">
+      <div>
+        <div style="font-weight:900; font-size:1.02rem; color:var(--gold);">सुरक्षित मातृत्व मंच</div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">गोपालगंज, बिहार • जन-जागरूकता</div>
+      </div>
+      <button type="button" class="icon-pill" id="btn-drawer-close" aria-label="मेनू बंद करें">✕</button>
+    </div>
+
+    <nav class="drawer-menu">
+      <button type="button" class="drawer-item active" data-view="kbc">
+        <span class="di-left"><span>🏆</span><span>KBC स्वास्थ्य हॉटसीट</span></span>
+        <span class="di-badge">15 सवाल</span>
+      </button>
+      <button type="button" class="drawer-item" data-view="lab">
+        <span class="di-left"><span>🩺</span><span>स्वास्थ्य जाँच लैब</span></span>
+        <span class="di-badge">4 लैब</span>
+      </button>
+      <button type="button" class="drawer-item" data-view="vault">
+        <span class="di-left"><span>💡</span><span>भ्रांति तोड़ो खजाना</span></span>
+        <span class="di-badge">14 सच</span>
+      </button>
+      <button type="button" class="drawer-item" data-view="emergency">
+        <span class="di-left"><span>🚑</span><span>102 मदद व योजनाएँ</span></span>
+        <span class="di-badge">बिहार</span>
+      </button>
+      <button type="button" class="drawer-item" data-view="print">
+        <span class="di-left"><span>🖨️</span><span>गाँव पोस्टर प्रिंट</span></span>
+        <span class="di-badge">A4</span>
+      </button>
+    </nav>
+
+    <div class="drawer-coach">
+      <strong>👩‍⚕️ आशा दीदी का संदेश</strong>
+      हर महीने की <strong>9 तारीख</strong> को सरकारी अस्पताल में मुफ्त डॉक्टर जाँच (PMSMA) और <strong>102 मुफ्त एम्बुलेंस</strong> — यही सुरक्षित माँ और स्वस्थ बच्चा के राज बा!
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- VIEW 1: KBC सुरक्षित मातृत्व हॉटसीट -->
+    <section id="view-kbc" class="view-section active">
+      <div class="kbc-grid">
+        <div class="kbc-stage" id="kbc-stage"></div>
+        <aside class="kbc-ladder">
+          <div class="ladder-title">
+            <span>🌸 स्वास्थ्य सम्मान सीढ़ी</span>
+            <span id="ladder-safe-tag" style="color:var(--teal); font-size:0.74rem;">पड़ाव: 0</span>
+          </div>
+          <div class="ladder-list" id="ladder-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 4 INTERACTIVE MATERNAL HEALTH LABS -->
+    <section id="view-lab" class="view-section">
+      <div class="lab-strip" id="lab-strip">
+        <button type="button" class="chip active" data-lab="hb">🩸 1. खून (Hb) जाँच मीटर</button>
+        <button type="button" class="chip" data-lab="month">📅 2. 9 महीने का सफर</button>
+        <button type="button" class="chip" data-lab="bp">🩺 3. बी.पी. खतरा मीटर</button>
+        <button type="button" class="chip" data-lab="thali">🥗 4. माँ की पोषण थाली</button>
+      </div>
+
+      <div class="lab-stage">
+        <div class="lab-canvas" id="lab-svg-box"></div>
+        <div class="lab-panel" id="lab-controls-box"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: भ्रांति तोड़ो खजाना (MYTH-BUSTER VAULT) -->
+    <section id="view-vault" class="view-section">
+      <div class="vault-toolbar">
+        <select id="vault-cat-sel" class="input-ctrl" style="flex:0 1 250px;"></select>
+        <input id="vault-search" type="search" class="input-ctrl" style="flex:1 1 240px;" placeholder="🔍 खोजें (जैसे: आयरन, 102, खून, सूजन, दूध, अस्पताल)..." />
+        <span class="badge b-gold" id="vault-count">14 जरूरी बातें</span>
+      </div>
+      <div class="vault-grid" id="vault-grid"></div>
+    </section>
+
+    <!-- VIEW 4: गोपालगंज आपातकालीन मदद, सरकारी योजनाएँ और प्रसव तैयारी -->
+    <section id="view-emergency" class="view-section">
+      <div class="emergency-hero">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="badge b-gold">बिहार सरकार • गोपालगंज स्वास्थ्य सहायता</span>
+            <h2 style="font-size:1.35rem; font-weight:900; margin-top:5px;">🚑 आपातकालीन नंबर और मुफ्त सरकारी योजनाएँ</h2>
+          </div>
+          <button type="button" class="btn btn-rose" id="btn-reset-all" style="padding:8px 13px; font-size:0.82rem;">🔄 स्कोर रीसेट</button>
+        </div>
+
+        <div class="helpline-grid">
+          <div class="help-card">
+            <div class="help-num">102</div>
+            <div style="font-weight:900; margin-top:2px;">मुफ्त एम्बुलेंस (बिहार)</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">गर्भवती महिला के घर से अस्पताल आ वापस घर पहुँचावे खातिर 100% मुफ्त!</div>
+          </div>
+          <div class="help-card">
+            <div class="help-num">104</div>
+            <div style="font-weight:900; margin-top:2px;">स्वास्थ्य सलाह हेल्पलाइन</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">24 घंटे मुफ्त डॉक्टर सलाह आ शिकायत मदद</div>
+          </div>
+          <div class="help-card">
+            <div class="help-num">9 तारीख</div>
+            <div style="font-weight:900; margin-top:2px;">PMSMA मुफ्त डॉक्टर जाँच</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">हर महीने के 9 तारीख के सरकारी अस्पताल में विशेषज्ञ डॉक्टर से मुफ्त जाँच</div>
+          </div>
+          <div class="help-card">
+            <div class="help-num">₹1,400</div>
+            <div style="font-weight:900; margin-top:2px;">जननी सुरक्षा योजना (JSY)</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">ग्रामीण सरकारी अस्पताल में प्रसव पर सीधे बैंक खाते में सहायता + JSSK मुफ्त दवा-खाना</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem; font-weight:900; margin-bottom:6px;">✅ प्रसव से पहिले परिवार के तैयारी सूची (टच करके टिक लगाएँ)</h3>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">आशा दीदी और परिवार मिलके 7वें महीने तक ई सब तैयारी पूरा कर लीं:</p>
+      <div class="check-list" id="prep-checklist"></div>
+    </section>
+
+    <!-- VIEW 5: PRINT POSTER STUDIO -->
+    <section id="view-print" class="view-section">
+      <div class="print-box">
+        <div>
+          <span class="badge b-gold">आँगनबाड़ी व गाँव बैठक खातिर A4 पोस्टर</span>
+          <h2 style="font-size:1.3rem; font-weight:900; margin-top:6px;">🖨️ सुरक्षित मातृत्व चेतना पत्र प्रिंट करें</h2>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">
+            कम स्याही में साफ-सुथरा A4 पोस्टर (5 बड़े खतरे के लक्षण + 102 एम्बुलेंस + आयरन-पोषण टिप्स) प्रिंट करें या PDF सेव करके WhatsApp पर भेजें।
+          </p>
+        </div>
+        <button type="button" class="btn btn-gold" id="btn-do-print" style="padding:14px; font-size:0.98rem;">📄 A4 पोस्टर प्रिंट / PDF सेव करें</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="creator-credit"><strong>Created by Janhavi Khatri, Gandhi Fellowship</strong></footer>
+  <div id="print-area"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         WEB AUDIO API FESTIVE SOUND FX ENGINE
+         ===================================================================== */
+      const SFX = (function () {
+        let ctx = null;
+        let enabled = true;
+
+        function getCtx() {
+          if (!enabled) return null;
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!ctx) ctx = new AudioCtx();
+          if (ctx.state === "suspended") ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function tone(freq, dur, type, vol, delay) {
+          const c = getCtx();
+          if (!c) return;
+          try {
+            const now = c.currentTime + (delay || 0);
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = type || "sine";
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(vol || 0.11, now);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+            osc.connect(gain);
+            gain.connect(c.destination);
+            osc.start(now);
+            osc.stop(now + dur + 0.02);
+          } catch (e) {}
+        }
+
+        return {
+          setEnabled(v) { enabled = Boolean(v); },
+          click() { tone(580, 0.06, "triangle", 0.08, 0); },
+          whoosh() { tone(260, 0.09, "sine", 0.05, 0); tone(420, 0.08, "sine", 0.04, 0.04); },
+          slider() { tone(520, 0.03, "sine", 0.03, 0); },
+          tick(urgent) { tone(urgent ? 920 : 660, 0.045, "square", urgent ? 0.048 : 0.024, 0); },
+          lock() {
+            tone(196, 0.55, "triangle", 0.11, 0);
+            tone(293.66, 0.55, "triangle", 0.09, 0.07);
+            tone(392, 0.72, "sine", 0.11, 0.15);
+            tone(587.33, 0.35, "sine", 0.06, 0.26);
+          },
+          correct() {
+            tone(523.25, 0.14, "triangle", 0.13, 0);
+            tone(659.25, 0.14, "triangle", 0.13, 0.09);
+            tone(783.99, 0.18, "triangle", 0.14, 0.18);
+            tone(1046.5, 0.32, "sine", 0.13, 0.27);
+          },
+          wrong() {
+            tone(260, 0.22, "triangle", 0.08, 0);
+            tone(205, 0.34, "triangle", 0.08, 0.18);
+          },
+          lifeline() {
+            [440, 587.33, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(f, 0.18, "sine", 0.09, i * 0.055));
+          },
+          chime() {
+            tone(392, 0.14, "sine", 0.06, 0);
+            tone(587.33, 0.16, "triangle", 0.05, 0.06);
+          },
+          kbcIntro() {
+            const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 523.25, 659.25];
+            notes.forEach((f, i) => tone(f, 0.22, "triangle", 0.11, i * 0.10));
+          },
+          victory() {
+            const fanfare = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5, 1318.5, 1567.98];
+            fanfare.forEach((f, i) => tone(f, 0.34, "triangle", 0.14, i * 0.11));
+          }
+        };
+      })();
+
+      /* =====================================================================
+         BHOJPURI-HINDI STUDIO ANCHOR VOICE ENGINE (0ms PRE-CACHING + EQUALIZER)
+         Audio-only simultaneous commentary (zero dialogue text on screen)
+         ===================================================================== */
+      const HOST_VOICE = (function () {
+        const synth = window.speechSynthesis || null;
+        const apiKey = "";
+        const ttsUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + apiKey;
+
+        let enabled = true;
+        let audioCtx = null;
+        let analyser = null;
+        let freqData = null;
+        let activeSource = null;
+        let playToken = 0;
+        let queueList = [];
+        let isProcessing = false;
+        let isSpeakingNow = false;
+        let activeUtterances = [];
+        const pcmCache = new Map();
+        const inflightFetches = new Map();
+
+        if (synth && typeof synth.onvoiceschanged !== "undefined") {
+          synth.onvoiceschanged = () => { try { synth.getVoices(); } catch (e) {} };
+        }
+
+        function unlock() {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!audioCtx) {
+            audioCtx = new AudioCtx();
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 64;
+            analyser.smoothingTimeConstant = 0.72;
+            freqData = new Uint8Array(analyser.frequencyBinCount);
+            analyser.connect(audioCtx.destination);
+          }
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          return audioCtx;
+        }
+
+        function getVoiceLevel() {
+          if (!enabled || !isSpeakingNow) return 0;
+          if (analyser && freqData && activeSource) {
+            analyser.getByteFrequencyData(freqData);
+            let sum = 0;
+            for (let i = 0; i < 12; i++) sum += freqData[i];
+            return Math.min(1, sum / (12 * 155));
+          }
+          return 0.35 + Math.abs(Math.sin(performance.now() * 0.015)) * 0.45;
+        }
+
+        function cleanText(str) {
+          return String(str || "")
+            .replace(/<[^>]*>/g, " ")
+            .replace(/₹/g, " rupaye ")
+            .replace(/\s+/g, " ")
+            .trim();
+        }
+
+        function setSpeakingUI(isSpeaking) {
+          isSpeakingNow = Boolean(isSpeaking && enabled);
+          const voiceBtn = document.getElementById("btn-voice");
+          if (voiceBtn) voiceBtn.classList.toggle("speaking", isSpeakingNow);
+          const eq = document.getElementById("voice-eq");
+          if (eq) eq.classList.toggle("live", isSpeakingNow);
+        }
+
+        function base64ToArrayBuffer(base64) {
+          const bin = atob(base64);
+          const len = bin.length;
+          const bytes = new Uint8Array(len);
+          for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+          return bytes.buffer;
+        }
+
+        async function fetchStudioAudio(bhojpuriText) {
+          const clean = cleanText(bhojpuriText);
+          if (!clean) return null;
+          if (pcmCache.has(clean)) return pcmCache.get(clean);
+          if (inflightFetches.has(clean)) return inflightFetches.get(clean);
+
+          const fetchPromise = (async () => {
+            const payload = {
+              contents: [{
+                parts: [{
+                  text: "Speak in a very warm, affectionate, respectful, lively, and encouraging Bhojpuri-accented Hindi game-show host voice from Gopalganj Bihar, with gentle humor, deep empathy, and motivation for village women: " + clean
+                }]
+              }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: { voiceName: "Sulafat" }
+                  }
+                }
+              },
+              model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+              try {
+                const res = await fetch(ttsUrl, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify(payload)
+                });
+                if (res.ok) {
+                  const json = await res.json();
+                  const part = json?.candidates?.[0]?.content?.parts?.[0];
+                  const audioData = part?.inlineData?.data;
+                  const mimeType = part?.inlineData?.mimeType;
+                  if (audioData && mimeType && mimeType.indexOf("audio/") === 0) {
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                    const pcm16 = new Int16Array(base64ToArrayBuffer(audioData));
+                    const clip = { pcm16, sampleRate };
+                    if (pcmCache.size > 45) pcmCache.delete(pcmCache.keys().next().value);
+                    pcmCache.set(clean, clip);
+                    return clip;
+                  }
+                }
+                if (res.status !== 429 && res.status < 500) break;
+              } catch (e) {}
+              if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
+            }
+            return null;
+          })();
+
+          inflightFetches.set(clean, fetchPromise);
+          const result = await fetchPromise;
+          inflightFetches.delete(clean);
+          return result;
+        }
+
+        function playPCM(clip, token) {
+          return new Promise(resolve => {
+            if (!enabled || token !== playToken) { resolve(false); return; }
+            const ctx = unlock();
+            if (!ctx) { resolve(false); return; }
+            try {
+              const frameCount = clip.pcm16.length;
+              const buffer = ctx.createBuffer(1, frameCount, clip.sampleRate);
+              const chData = buffer.getChannelData(0);
+              for (let i = 0; i < frameCount; i++) chData[i] = clip.pcm16[i] / 32768.0;
+              const src = ctx.createBufferSource();
+              src.buffer = buffer;
+              if (analyser) src.connect(analyser);
+              else src.connect(ctx.destination);
+              activeSource = src;
+              setSpeakingUI(true);
+              src.onended = () => {
+                if (activeSource === src) activeSource = null;
+                resolve(true);
+              };
+              src.start(0);
+            } catch (e) {
+              activeSource = null;
+              resolve(false);
+            }
+          });
+        }
+
+        function playBrowserFallback(text, token) {
+          return new Promise(resolve => {
+            if (!synth || !enabled || token !== playToken) { resolve(); return; }
+            try {
+              if (synth.paused) synth.resume();
+              const voices = synth.getVoices() || [];
+              const hi = voices.find(v => /hi[-_]?IN/i.test(v.lang) || /\bhindi\b/i.test(v.name));
+              const enIn = voices.find(v => /en[-_]?IN/i.test(v.lang));
+              const u = new SpeechSynthesisUtterance(cleanText(text));
+              if (hi) { u.voice = hi; u.lang = hi.lang; }
+              else if (enIn) { u.voice = enIn; u.lang = enIn.lang; }
+              else { u.lang = "hi-IN"; }
+              u.pitch = 0.95;
+              u.rate = 0.92;
+              activeUtterances.push(u);
+              u.onstart = () => setSpeakingUI(true);
+              u.onend = () => { activeUtterances = activeUtterances.filter(x => x !== u); resolve(); };
+              u.onerror = () => { activeUtterances = activeUtterances.filter(x => x !== u); resolve(); };
+              synth.speak(u);
+            } catch (e) { resolve(); }
+          });
+        }
+
+        async function processQueue(token) {
+          if (isProcessing) return;
+          isProcessing = true;
+          while (queueList.length > 0 && enabled && token === playToken) {
+            const item = queueList.shift();
+            setSpeakingUI(true);
+            const clip = await fetchStudioAudio(item.hi);
+            if (!enabled || token !== playToken) {
+              if (item.onDone) item.onDone();
+              break;
+            }
+            if (item.onStart) item.onStart();
+            let played = false;
+            if (clip) played = await playPCM(clip, token);
+            if (!played && enabled && token === playToken) {
+              await playBrowserFallback(item.fallback || item.hi, token);
+            }
+            if (item.onDone) item.onDone();
+          }
+          isProcessing = false;
+          if (token === playToken) setSpeakingUI(false);
+        }
+
+        function stop() {
+          playToken++;
+          queueList.forEach(item => { if (item.onDone) item.onDone(); });
+          queueList = [];
+          isProcessing = false;
+          if (activeSource) {
+            try { activeSource.onended = null; activeSource.stop(); } catch (e) {}
+            activeSource = null;
+          }
+          if (synth) { try { synth.cancel(); } catch (e) {} }
+          activeUtterances = [];
+          setSpeakingUI(false);
+        }
+
+        function speak(hiText, roFallback, queue, callbacks) {
+          if (!enabled || !hiText) {
+            if (callbacks && callbacks.onDone) callbacks.onDone();
+            return;
+          }
+          unlock();
+          if (typeof roFallback === "boolean") {
+            callbacks = queue;
+            queue = roFallback;
+            roFallback = hiText;
+          }
+          if (!queue) stop();
+          const token = playToken;
+          queueList.push({
+            hi: hiText,
+            fallback: roFallback || hiText,
+            onStart: callbacks && callbacks.onStart,
+            onDone: callbacks && callbacks.onDone
+          });
+          processQueue(token);
+        }
+
+        function prefetchText(hiText) {
+          if (!enabled || !hiText) return;
+          fetchStudioAudio(hiText).catch(() => {});
+        }
+
+        function buildQuestionScript(q, step) {
+          const intros = [
+            "वाह दीदी, का कमाल खेलत बानी रउआ! पूरा गोपालगंज के गर्व बा रउआ पर। अगला सवाल ध्यान से सुनीं — ",
+            "बहुत बढ़िया दीदी! हर सही जवाब से एगो माँ आ बच्चा के जान बचेला। देखीं अगला सवाल — ",
+            "शाबाश दीदी! रउआ त डॉक्टर साहेब जइसन होशियार बानी! अगला जरूरी सवाल — ",
+            "ई सवाल हर घर खातिर बहुत जरूरी बा दीदी, आराम से सोच के जवाब दीहीं — "
+          ];
+          const lead = step.safe
+            ? (step.lvl === 15
+                ? "प्रणाम सभे के! ई आखिरी आ सबसे बड़ा सवाल बा — गोपालगंज स्वास्थ्य रत्न सम्मान खातिर! "
+                : "बहुत खूब दीदी! रउआ सुरक्षित पड़ाव पर पहुँच गइनी, पूरा हौसला से खेलीं! ")
+            : intros[(step.lvl - 1) % intros.length];
+
+          const hiFull =
+            lead +
+            "सवाल नंबर " + step.lvl + ", " + step.label + " खातिर। " +
+            q.q + " " +
+            "ऑप्शन A, " + q.opts[0] + ". " +
+            "ऑप्शन B, " + q.opts[1] + ". " +
+            "ऑप्शन C, " + q.opts[2] + ". " +
+            "ऑप्शन D, " + q.opts[3] + ".";
+
+          return { hi: hiFull, fallback: hiFull };
+        }
+
+        function prefetchQuestion(q, step) {
+          if (!enabled || !q || !step) return;
+          fetchStudioAudio(buildQuestionScript(q, step).hi).catch(() => {});
+        }
+
+        function speakQuestion(q, step, queue) {
+          const sc = buildQuestionScript(q, step);
+          speak(sc.hi, sc.fallback, Boolean(queue));
+        }
+
+        function isBusy() { return Boolean(isProcessing || activeSource || queueList.length > 0); }
+
+        return {
+          setEnabled(v) { enabled = v; if (!v) stop(); },
+          isEnabled() { return enabled; },
+          unlock,
+          getVoiceLevel,
+          prefetchText,
+          speak,
+          speakQuestion,
+          prefetchQuestion,
+          isBusy,
+          stop
+        };
+      })();
+
+      /* =====================================================================
+         PRE-CACHED BHOJPURI-HINDI ANCHOR CLIPS (0ms INSTANT SYNC!)
+         ===================================================================== */
+      const ANCHOR_CLIPS = {
+        welcome: "प्रणाम दीदी! गोपालगंज के सुरक्षित मातृत्व मंच पर रउआ सभे के दिल से स्वागत बा! आज हमनी के खेलत-हँसत सीखब कि गर्भवती माँ आ नन्हा बाबू के जान कइसे सुरक्षित रखल जाव। त आईं शुरू करीं!",
+        lock: {
+          A: "कंप्यूटर जी, ऑप्शन A पर पक्का ताला लगावल जाव!",
+          B: "कंप्यूटर जी, ऑप्शन B पर पक्का ताला लगावल जाव!",
+          C: "कंप्यूटर जी, ऑप्शन C पर पक्का ताला लगावल जाव!",
+          D: "कंप्यूटर जी, ऑप्शन D पर पक्का ताला लगावल जाव!"
+        },
+        cheers: [
+          "अरे वाह दीदी! बिल्कुल सही जवाब! रउआ के ई जानकारी गाँव के हर माँ खातिर वरदान बा, शाबाश!",
+          "बहुत बढ़िया दीदी! एकदम सटीक जवाब देनी! रउआ त पूरा गोपालगंज के शान बानी!",
+          "क्या बात बा दीदी! सही जवाब! हँसत-मुस्कुरात रउआ स्वास्थ्य के बड़ा पाठ सीख लेनी!"
+        ],
+        wrong: "अरे दीदी, तनिको उदास मत होईं! गलती से ही त सही बात हमेशा खातिर याद होला। आज ई जरूरी बात पता चल गइल, अब रउआ अपना परिवार आ पड़ोस के भी बचा लेब! रउआ बहुत समझदार बानी।",
+        tenSec: "दस सेकंड बचल बा दीदी! घबराईं मत, आराम से सोच के सही बटन दबाईं, हम रउआ साथे बानी!",
+        fifty: "बहुत बढ़िया फैसला दीदी! कंप्यूटर जी, दुगो गलत ऑप्शन हटावल जाव!",
+        poll: "चलीं दीदी, देखीं गाँव के सब सखी-सहेली आ चाची लोग का राय देत बाड़ी!",
+        flip: "कवनो बात नइखे दीदी, ई सवाल बदल के नया आसान सवाल ले आवत बानी!"
+      };
+
+      function prewarmAnchorClips() {
+        if (!HOST_VOICE.isEnabled()) return;
+        const batch = [
+          ANCHOR_CLIPS.welcome,
+          ANCHOR_CLIPS.lock.A, ANCHOR_CLIPS.lock.B, ANCHOR_CLIPS.lock.C, ANCHOR_CLIPS.lock.D,
+          ANCHOR_CLIPS.cheers[0], ANCHOR_CLIPS.cheers[1], ANCHOR_CLIPS.wrong, ANCHOR_CLIPS.fifty
+        ];
+        batch.forEach((txt, i) => setTimeout(() => HOST_VOICE.prefetchText(txt), 350 + i * 420));
+      }
+
+      /* =====================================================================
+         15-LEVEL MATERNAL HEALTH HONOR LADDER
+         ===================================================================== */
+      const LADDER = [
+        { lvl: 1,  label: "1,000 अंक",       val: 1000,     safe: false },
+        { lvl: 2,  label: "2,000 अंक",       val: 2000,     safe: false },
+        { lvl: 3,  label: "3,000 अंक",       val: 3000,     safe: false },
+        { lvl: 4,  label: "5,000 अंक",       val: 5000,     safe: false },
+        { lvl: 5,  label: "10,000 (सखी पड़ाव)", val: 10000, safe: true  },
+        { lvl: 6,  label: "20,000 अंक",      val: 20000,    safe: false },
+        { lvl: 7,  label: "40,000 अंक",      val: 40000,    safe: false },
+        { lvl: 8,  label: "80,000 अंक",      val: 80000,    safe: false },
+        { lvl: 9,  label: "1,60,000 अंक",    val: 160000,   safe: false },
+        { lvl: 10, label: "3,20,000 (सुपर माँ)", val: 320000, safe: true },
+        { lvl: 11, label: "6,40,000 अंक",    val: 640000,   safe: false },
+        { lvl: 12, label: "12,50,000 अंक",   val: 1250000,  safe: false },
+        { lvl: 13, label: "25,00,000 अंक",   val: 2500000,  safe: false },
+        { lvl: 14, label: "50,00,000 अंक",   val: 5000000,  safe: false },
+        { lvl: 15, label: "1 करोड़ (स्वास्थ्य रत्न)", val: 10000000, safe: true }
+      ];
+
+      /* =====================================================================
+         20 HIGH-IMPACT MATERNAL MORTALITY PREVENTION QUESTIONS (BHOJPURI-HINDI)
+         Focused on GOPALGANJ / BIHAR realities: PPH, Anemia, Eclampsia, ANC, 102
+         ===================================================================== */
+      const KBC_BANK = [
+        {
+          id: "m1", cat: "जाँच (ANC)", diff: 1,
+          q: "पूरा 9 महीना के गर्भावस्था में कम से कम कतना बार सरकारी अस्पताल या ए.एन.एम. दीदी से पूरा जाँच (ANC) करावे के चाहीं?",
+          opts: ["सिर्फ 1 बार", "कम से कम 4 बार", "कबो ना, दर्द होखे तबे", "सिर्फ 9वें महीने में"], ans: 1,
+          expert: "हर गर्भवती दीदी के कम से कम 4 बार पूरा जाँच (बीपी, खून, वजन, पेट जाँच) जरूरी बा!",
+          myth: "बहुत लोग सोचेला कि पेट में दिक्कत नइखे त जाँच काहे कराईं — जबकि हाई बीपी आ खून के कमी बिना लक्षण के जानलेवा हो सकेला!",
+          tip: "पहिलका जाँच 3 महीना के भीतर, फेर 4–6, 7–8 आ 9वें महीना में जरूर कराईं — ई बिल्कुल मुफ्त होला।"
+        },
+        {
+          id: "m2", cat: "आपातकाल (102)", diff: 1,
+          q: "बिहार में गर्भवती महिला के घर से सरकारी अस्पताल ले जाये खातिर मुफ्त एम्बुलेंस के नंबर का ह?",
+          opts: ["100", "102", "101", "199"], ans: 1,
+          expert: "याद रखीं दीदी — बिहार में गर्भवती माँ आ नवजात बच्चा खातिर 102 नंबर पर एम्बुलेंस एकदम मुफ्त आवेला!",
+          myth: "प्राइवेट गाड़ी खोजे में घंटों देरी हो जाला, जवना से खून बहला या झटका में माँ के जान पर खतरा आ जाला।",
+          tip: "102 नंबर फोन में सेव रखीं आ घर के दीवार पर लिख दीं — घर से अस्पताल आ छुट्टी पर वापस घर पहुँचावल मुफ्त बा।"
+        },
+        {
+          id: "m3", cat: "खून व आयरन", diff: 1,
+          q: "गर्भवती महिला के आयरन (लाल/गुलाबी गोली) के साथे का पीये से खून जल्दी बढ़ेला?",
+          opts: ["गरम चाय या कॉफी", "नींबू पानी या आँवला (विटामिन C)", "दूध आ कैल्शियम के गोली", "कोल्ड ड्रिंक"], ans: 1,
+          expert: "चाय या दूध आयरन के असर रोक देला! नींबू पानी या संतरा से आयरन शरीर में दुगुना तेजी से सोखाला।",
+          myth: "चाय के साथे आयरन के गोली खइला से शरीर में लोहा ना लागेला आ खून के कमी बनल रहेला।",
+          tip: "आयरन के गोली खाना खइला के बाद सादा पानी या नींबू पानी से लीं, आ चाय से कम से कम 2 घंटा दूरी रखीं!"
+        },
+        {
+          id: "m4", cat: "खतरे के लक्षण", diff: 1,
+          q: "गर्भावस्था में अगर अचानक तेज सिरदर्द, आँख के आगे धुंधलापन या चेहरा-हाथ पर सूजन होखे, त का करे के चाहीं?",
+          opts: ["घर में तेल मालिश करीं", "तुरंत सरकारी अस्पताल जाईं (ई हाई बीपी के खतरा ह)", "2 दिन इंतजार करीं", "झाड़-फूँक कराईं"], ans: 1,
+          expert: "तेज सिरदर्द + धुंधला दिखल + सूजन 'प्री-एक्लैम्पसिया' (हाई बीपी) के बड़ा संकेत ह — देरी से झटका (चमकी) आ सकेला!",
+          myth: "पैर-चेहरा के सूजन के 'सामान्य बात' मान के अनदेखा कइल बिहार में मातृ मृत्यु के एगो बड़ा कारण बा।",
+          tip: "तुरंत 102 कॉल करीं आ नजदीकी PHC/सदर अस्पताल में बीपी आ पेशाब के जाँच कराईं।"
+        },
+        {
+          id: "m5", cat: "सरकारी योजना", diff: 1,
+          q: "प्रधानमंत्री सुरक्षित मातृत्व अभियान (PMSMA) के तहत हर महीने के कवन तारीख के सरकारी अस्पताल में डॉक्टर से मुफ्त जाँच होला?",
+          opts: ["1 तारीख", "9 तारीख", "15 तारीख", "25 तारीख"], ans: 1,
+          expert: "हर महीने के 9 तारीख के गोपालगंज के सब सरकारी अस्पताल (PHC/CHC/सदर) में डॉक्टर से मुफ्त विशेष जाँच होला!",
+          myth: "बहुत परिवार के पता ना होखे से ऊ प्राइवेट में हजारों रुपया खर्च कर देलें या जाँच छोड़ देलें।",
+          tip: "हर महीने के 9 तारीख (आ 21 तारीख भी कई केंद्रन पर) MCP कार्ड लेके जरूर जाईं।"
+        },
+        {
+          id: "m6", cat: "खून व आयरन", diff: 2,
+          q: "गर्भावस्था में आयरन (IFA) आ कैल्शियम के गोली एक साथ काहे ना खाए के चाहीं?",
+          opts: ["दूनो साथे खइला से कैल्शियम आयरन के शरीर में सोखे से रोक देला", "दूनो के स्वाद खराब होला", "एकर दाम बढ़ जाला", "साथ खइला से नींद आवेला"], ans: 0,
+          expert: "आयरन आ कैल्शियम एके साथ खइला पर आपस में टकरा जाला! कम से कम 2 घंटा के अंतर रखीं।",
+          myth: "सबेरे एके मुट्ठी में आयरन आ कैल्शियम खइला से माँ के खून (Hb) ना बढ़ेला।",
+          tip: "सबेरे नाश्ता के बाद कैल्शियम लीं, आ दोपहर या रात के खाना के बाद आयरन के गोली लीं!"
+        },
+        {
+          id: "m7", cat: "सुरक्षित प्रसव", diff: 2,
+          q: "प्रसव (डिलीवरी) के बाद माँ खातिर सबसे ज्यादा खतरा कवन समय में होला, जवना खातिर अस्पताल में रुकल जरूरी बा?",
+          opts: ["पहिले 48 घंटा (2 दिन)", "सिर्फ 2 घंटा", "1 महीना बाद", "कवनो खतरा ना होला"], ans: 0,
+          expert: "प्रसव के बाद पहिले 24 से 48 घंटा में अत्यधिक खून बहे (PPH) के सबसे ज्यादा खतरा रहेला!",
+          myth: "प्रसव होते ही 2–3 घंटा में घर भागे के जिद कइला से रास्ता में या घर पर खून बहके जान जा सकेला।",
+          tip: "कम से कम 48 घंटा अस्पताल में रुकीं — सरकारी अस्पताल में रहना, दवा आ भोजन एकदम मुफ्त (JSSK) बा!"
+        },
+        {
+          id: "m8", cat: "नवजात व माँ", diff: 1,
+          q: "बच्चा जन्म लेला के बाद माँ के पहिलका गाढ़ा पीला दूध (कोलोस्ट्रम) के का करे के चाहीं?",
+          opts: ["बाहर फेंक देवे के चाहीं", "जन्म के 1 घंटा के भीतर बच्चा के पिलावे के चाहीं", "3 दिन बाद पिलावे के चाहीं", "शहद या घुट्टी पिलावे के चाहीं"], ans: 1,
+          expert: "पहिलका पीला दूध बच्चा के पहिलका टीका ह — आ साथे माँ के बच्चादानी सिकोड़ के खून बहल भी रोकेला!",
+          myth: "पीला दूध के 'गंदा' मान के फेंकल बहुत बड़ा गलती ह; शहद-पानी पिलावे से बच्चा के संक्रमण होला।",
+          tip: "जन्म के 1 घंटा के भीतर स्तनपान शुरू कराईं — एहसे माँ के PPH (खून बहना) के खतरा भी कम हो जाला!"
+        },
+        {
+          id: "m9", cat: "खतरे के लक्षण", diff: 2,
+          q: "अगर गर्भावस्था के कवनो महीना में योनि से थोड़ा भी खून बहे (Bleeding), त रउआ का करब?",
+          opts: ["कपड़ा बाँध के घर में सूत जाईं", "तुरंत अस्पताल जाईं, ई जानलेवा खतरा ह", "गरम हल्दी दूध पी लीं", "अगला महीना जाँच कराईं"], ans: 1,
+          expert: "गर्भावस्था में एक बूँद भी खून बहल सामान्य ना ह — तुरंत डॉक्टर के देखावल जरूरी बा!",
+          myth: "'थोड़ा खून अपने आप रुक जाई' सोच के इंतजार कइला से माँ आ बच्चा दूनो के जान जा सकेला।",
+          tip: "तुरंत 102 बुला के अस्पताल जाईं, एको मिनट देरी मत करीं।"
+        },
+        {
+          id: "m10", cat: "खून व आयरन", diff: 2,
+          q: "गर्भवती महिला के शरीर में खून (हिमोग्लोबिन / Hb) कतना से कम होखे पर 'गंभीर एनीमिया' (बड़ा खतरा) मानल जाला?",
+          opts: ["11 ग्राम से कम", "7 ग्राम (7 g/dL) से कम", "13 ग्राम से कम", "10 ग्राम से कम"], ans: 1,
+          expert: "सामान्य Hb 11 या ओकरा से ऊपर होखे के चाहीं; लेकिन 7 ग्राम से कम होखल जानलेवा (गंभीर एनीमिया) ह!",
+          myth: "कमजोरी आ चक्कर के 'गर्भावस्था के मामूली थकान' समझ के खून जाँच ना करावल।",
+          tip: "Hb 7 से कम होखे त तुरंत सदर अस्पताल में डॉक्टर के देखरेख में इलाज/खून चढ़ावे के व्यवस्था कराईं।"
+        },
+        {
+          id: "m11", cat: "पोषण व आराम", diff: 1,
+          q: "गर्भावस्था में माँ के रोजाना खाना आ आराम के बारे में का सही बा?",
+          opts: ["कम खाए के चाहीं ताकि बच्चा छोटा रहे", "रोज 1 अतिरिक्त खुराक (साग, दाल, गुड़-चना) + दिन में 2 घंटा आराम", "सिर्फ भात-नमक खाए के चाहीं", "भारी बोझ उठावे से प्रसव आसान होला"], ans: 1,
+          expert: "माँ के अपना आ बच्चा दूनो खातिर रोज एगो अतिरिक्त पौष्टिक भोजन आ दिन में 2 घंटा आराम चाहीं!",
+          myth: "'ज्यादा खइला से बच्चा बड़ा हो जाई आ डिलीवरी मुश्किल होई' — ई एकदम झूठ भ्रांति ह! कम खइला से माँ कमजोर हो जाली।",
+          tip: "रोज पालक/चने का साग, दाल, गुड़-चना, दूध/अंडा खाईं आ रात में 8 घंटा + दिन में 2 घंटा आराम करीं।"
+        },
+        {
+          id: "m12", cat: "खून व आयरन", diff: 2,
+          q: "गर्भावस्था में 4थे महीने से शुरू करके कुल कम से कम कतना आयरन (IFA) के गोली खाए के चाहीं?",
+          opts: ["30 गोली", "60 गोली", "कम से कम 180 गोली (प्रसव के बाद भी 180 गोली)", "सिर्फ 10 गोली"], ans: 2,
+          expert: "4थे महीने से रोज 1 लाल आयरन गोली = 180 गोली गर्भावस्था में, आ 180 गोली प्रसव के बाद!",
+          myth: "'आयरन के गोली खइला से बच्चा काला हो जाला' — ई पूरा तरह से झूठ बा! गोली से माँ के खून बढ़ेला आ बच्चा तेजस्वी होला।",
+          tip: "अगर गोली से हल्का काला पैखाना आवे त घबराईं मत — ई सामान्य बा, दवाई बंद मत करीं!"
+        },
+        {
+          id: "m13", cat: "जाँच (ANC)", diff: 2,
+          q: "गर्भावस्था में टिटनेस आ डिप्थीरिया से बचाव खातिर Td के कतना टीका लगावल जाला?",
+          opts: ["कवनो ना", "2 टीका (या 3 साल के भीतर लगल होखे त 1 बूस्टर)", "5 टीका", "प्रसव के बाद 1 टीका"], ans: 1,
+          expert: "Td के 2 टीका (1 महीना के अंतर पर) माँ आ बच्चा दूनो के जानलेवा टिटनेस (धनुस्तंभ) से बचावेला!",
+          myth: "टीका से बुखार आवे के डर से सुई छोड़ देवल खतरनाक हो सकेला।",
+          tip: "आँगनबाड़ी या उप-स्वास्थ्य केंद्र पर Td टीका एकदम मुफ्त लागेला।"
+        },
+        {
+          id: "m14", cat: "खतरे के लक्षण", diff: 2,
+          q: "7वें महीने के बाद अगर पेट में बच्चा के हलचल (लात मारल) अचानक बहुत कम या बंद हो जाव, त का करीं?",
+          opts: ["2 दिन इंतजार करीं", "तुरंत अस्पताल जाके जाँच कराईं", "तेल लगा के सो जाईं", "मीठा खा के भूल जाईं"], ans: 1,
+          expert: "बच्चा के हलचल कम होखल बतावेला कि भीतर बच्चा परेशानी में बा — तुरंत डॉक्टर के देखाईं!",
+          myth: "'बच्चा सोत होई' सोच के पूरा दिन निकाल देवल खतरनाक ह।",
+          tip: "रोज ध्यान दीं कि बच्चा दिन भर में कम से कम 10–12 बार हलचल करे; कम लगे त तुरंत अस्पताल जाईं।"
+        },
+        {
+          id: "m15", cat: "सुरक्षित प्रसव", diff: 2,
+          q: "घर में दाई से प्रसव करावे के जगह सरकारी अस्पताल में प्रसव (Institutional Delivery) काहे सबसे सुरक्षित बा?",
+          opts: ["अस्पताल में खून बहला, बीपी या आपातकाल खातिर प्रशिक्षित नर्स-डॉक्टर आ दवा तुरंत मिलेला", "सिर्फ पैसा खातिर", "घर में जगह कम होला", "दूनो बराबर बा"], ans: 0,
+          expert: "प्रसव के समय अचानक खून बहल या बच्चा फँसल कबो भी हो सकेला — अस्पताल में तुरंत जान बचावल जा सकेला!",
+          myth: "'पहिले के जमाना में सब घर में हो जात रहे' — लेकिन तब बहुत माँ आ बच्चा समय पर इलाज ना मिलला से मर जात रहलीं।",
+          tip: "सरकारी अस्पताल में प्रसव मुफ्त बा आ जननी सुरक्षा योजना (JSY) से ₹1,400 के मदद भी मिलेला।"
+        },
+        {
+          id: "m16", cat: "परिवार नियोजन", diff: 2,
+          q: "माँ के जान सुरक्षित रखे खातिर दुगो बच्चा के बीच कम से कम कतना साल के अंतर होखे के चाहीं?",
+          opts: ["1 साल", "कम से कम 3 साल", "6 महीना", "अंतर जरूरी नइखे"], ans: 1,
+          expert: "कम से कम 3 साल के अंतर से माँ के शरीर में खून आ ताकत वापस आ जाला आ अगला प्रसव सुरक्षित रहेला!",
+          myth: "जल्दी-जल्दी गर्भधारण से माँ के खून बहुत गिर जाला आ प्रसव में जान के खतरा कई गुना बढ़ जाला।",
+          tip: "आशा दीदी से अंतरा सुई, छाया गोली या कॉपर-टी जइसन मुफ्त सुरक्षित उपाय के सलाह लीं।"
+        },
+        {
+          id: "m17", cat: "परिवार नियोजन", diff: 1,
+          q: "लड़की के पहिलका गर्भधारण कम से कम कतना उम्र के बाद होखे के चाहीं ताकि माँ के जान पर खतरा ना रहे?",
+          opts: ["16 साल", "18 साल", "कम से कम 20 साल के बाद", "15 साल"], ans: 2,
+          expert: "20 साल से कम उम्र में लड़की के शरीर पूरी तरह तैयार ना होला, एहसे प्रसव में जान के खतरा दुगुना हो जाला!",
+          myth: "कम उम्र में शादी आ तुरंत बच्चा होखला से गंभीर एनीमिया आ हाई बीपी के खतरा बहुत बढ़ जाला।",
+          tip: "बिटिया के पढ़ाई पूरी कराईं आ 20 साल के बादे पहिलका बच्चा के योजना बनाईं।"
+        },
+        {
+          id: "m18", cat: "खतरे के लक्षण", diff: 3,
+          q: "अगर प्रसव के बाद माँ के तेज बुखार आवे या बदबूदार पानी/खून आवे, त ई कवन खतरा के निशानी ह?",
+          opts: ["सामान्य सर्दी-जुकाम", "गंभीर संक्रमण (Sepsis) — तुरंत अस्पताल में इलाज जरूरी", "दूध उतरल के संकेत", "कमजोरी के असर"], ans: 1,
+          expert: "प्रसव के बाद तेज बुखार आ बदबूदार स्राव 'सेप्सिस' (संक्रमण) के लक्षण ह, जवन तुरंत एंटीबायोटिक इलाज मांगेला!",
+          myth: "प्रसव के बाद के बुखार के 'हवा लगल' मान के घर में रखे से संक्रमण पूरे शरीर में फैल जाला।",
+          tip: "सफाई के पूरा ध्यान रखीं आ प्रसव के 42 दिन के भीतर कवनो बुखार या तेज दर्द पर तुरंत अस्पताल जाईं।"
+        },
+        {
+          id: "m19", cat: "पोषण व आराम", diff: 2,
+          q: "गर्भावस्था में बहुत महिला के मिट्टी, स्लेट पेंसिल या चाक खाए के मन करेला — ई काहे होला आ का करे के चाहीं?",
+          opts: ["ई शुभ लक्षण ह, खाए के चाहीं", "ई शरीर में खून (आयरन) के भारी कमी के संकेत ह — तुरंत बंद करीं आ आयरन खाईं", "एहसे बच्चा के हड्डी मजबूत होला", "ई कवनो बात नइखे"], ans: 1,
+          expert: "मिट्टी-चाक खाए के मन (Pica) खून के कमी के पक्का लक्षण ह! मिट्टी खइला से पेट में कीड़ा होला आ खून अउर घटेला।",
+          myth: "मिट्टी खइला से पेट के कीड़ा माँ के खून चूस लेला, जवना से डिलीवरी के वक्त जान के खतरा हो जाला।",
+          tip: "मिट्टी के जगह भुना चना-गुड़ खाईं आ 4थे महीने के बाद डॉक्टर/ए.एन.एम. से कृमिनाशक (Albendazole) के 1 गोली लीं!"
+        },
+        {
+          id: "m20", cat: "उच्च जोखिम (HRP)", diff: 3,
+          q: "नीचे में से कवन गर्भवती महिला 'उच्च जोखिम गर्भावस्था' (High-Risk Pregnancy) में आवेली, जिनकर खास देखभाल जरूरी बा?",
+          opts: ["जिनकर पहिले ऑपरेशन (C-Section) भइल बा या 4 से ज्यादा बच्चा बा", "जिनकर बीपी 140/90 से ऊपर बा या Hb 7 से कम बा", "जिनकर पेट में जुड़वाँ बच्चा बा", "ऊपर के सभे (All of the above)"], ans: 3,
+          expert: "ई सभे लक्षण High-Risk Pregnancy (HRP) के ह — अइसन दीदी के हर जाँच बड़े अस्पताल में डॉक्टर से होखे के चाहीं!",
+          myth: "हाई-रिस्क गर्भवती महिला के घर या छोटे बिना सुविधा वाले जगह पर डिलीवरी करावल जानलेवा होला।",
+          tip: "MCP कार्ड पर लाल स्टिकर (HRP) लगल होखे त डिलीवरी के तारीख से पहिले सदर अस्पताल के पूरा तैयारी रखीं।"
+        }
+      ];
+
+      /* =====================================================================
+         MYTH-BUSTER & SAFETY VAULT (14 CRISP CARDS)
+         ===================================================================== */
+      const VAULT = [
+        { cat: "खून व आयरन", title: "आयरन गोली आ बच्चा के रंग", myth: "आयरन के गोली खइला से बच्चा काला पैदा होला।", truth: "एकदम झूठ! बच्चा के रंग माता-पिता के जीन से तय होला। आयरन गोली से माँ के खून बढ़ेला आ प्रसव में जान बचेला।", tip: "4थे महीने से रोज 1 लाल गोली नींबू पानी या सादा पानी से लीं।" },
+        { cat: "पोषण", title: "ज्यादा खाना आ डिलीवरी के डर", myth: "गर्भावस्था में ज्यादा खइला से बच्चा बड़ा हो जाई आ डिलीवरी मुश्किल होई।", truth: "झूठ! कम खइला से माँ कमजोर आ बच्चा कम वजन के होला, जवना से दूनो के जान पर खतरा बढ़ेला।", tip: "रोज 1 अतिरिक्त कटोरी दाल, साग, गुड़-चना आ मौसमी फल खाईं।" },
+        { cat: "नवजात व माँ", title: "पहिलका गाढ़ा पीला दूध (कोलोस्ट्रम)", myth: "पहिलका पीला दूध गंदा होला, ओकरा फेंक के शहद-पानी देवे के चाहीं।", truth: "बिल्कुल गलत! ई पीला दूध अमृत आ पहिलका टीका ह — साथे माँ के खून बहल (PPH) भी रोकेला।", tip: "जन्म के 1 घंटा के भीतर माँ के दूध शुरू कराईं।" },
+        { cat: "खून व आयरन", title: "चाय के साथे आयरन के गोली", myth: "चाय या दूध के साथे आयरन के गोली खा लिहला से ताकत आवेला।", truth: "गलत! चाय आ दूध में मौजूद तत्व आयरन के शरीर में सोखे से रोक देला।", tip: "आयरन के गोली आ चाय/दूध/कैल्शियम के बीच कम से कम 2 घंटा के अंतर रखीं।" },
+        { cat: "खतरे के लक्षण", title: "चेहरा-हाथ के सूजन आ सिरदर्द", myth: "गर्भावस्था में सूजन आ सिरदर्द सामान्य बात ह, अपने आप ठीक हो जाई।", truth: "खतरनाक सोच! ई हाई बीपी (प्री-एक्लैम्पसिया) के निशानी ह, जवना से जानलेवा झटका (चमकी) आ सकेला।", tip: "तुरंत सरकारी अस्पताल में बीपी आ पेशाब जाँच कराईं।" },
+        { cat: "सुरक्षित प्रसव", title: "अस्पताल में 48 घंटा रुकल", myth: "डिलीवरी भइला के 2 घंटा बादे घर चल जाए के चाहीं।", truth: "सबसे ज्यादा मातृ मृत्यु डिलीवरी के पहिले 24–48 घंटा में खून बहला (PPH) से होला।", tip: "अस्पताल में कम से कम 48 घंटा रुकीं — खाना, बेड आ दवा सब मुफ्त बा।" },
+        { cat: "खून व आयरन", title: "मिट्टी या चाक खाए के आदत", myth: "गर्भावस्था में मिट्टी खाए के मन कइल सामान्य बा।", truth: "ई खून के भारी कमी के संकेत ह! मिट्टी से पेट में कीड़ा होला आ खून अउर तेजी से घटेला।", tip: "तुरंत बंद करीं, 4थे महीने बाद कीड़ा के गोली (Albendazole) आ रोज आयरन लीं।" },
+        { cat: "आपातकाल", title: "102 मुफ्त एम्बुलेंस (बिहार)", myth: "सरकारी एम्बुलेंस खातिर पैसा लागेला या टाइम पर ना आवेला।", truth: "बिहार में गर्भवती महिला खातिर 102 एम्बुलेंस 100% मुफ्त बा — घर से अस्पताल आ वापस घर छोड़ेला।", tip: "प्रसव के दर्द या कवनो खतरे के लक्षण पर तुरंत 102 डायल करीं।" },
+        { cat: "जाँच (ANC)", title: "हर महीने के 9 तारीख (PMSMA)", myth: "बिना परेशानी के डॉक्टर से जाँच करावे के जरूरत नइखे।", truth: "खून के कमी आ हाई बीपी बिना दर्द के बढ़ जाला — 9 तारीख के मुफ्त डॉक्टर जाँच से समय रहते खतरा पकड़ा जाला।", tip: "हर महीने के 9 तारीख के नजदीकी PHC/CHC में MCP कार्ड लेके जाईं।" },
+        { cat: "परिवार नियोजन", title: "कम उम्र में माँ बनल", myth: "18 साल से पहिले बच्चा होखला से कवनो दिक्कत ना होला।", truth: "20 साल से पहिले शरीर पूरा विकसित ना होखे से प्रसव में माँ के जान के खतरा दुगुना रहेला।", tip: "माँ बने के सुरक्षित उम्र 20 साल के बाद आ दुगो बच्चा में 3 साल के अंतर बा।" },
+        { cat: "खतरे के लक्षण", title: "योनि से खून बहना या पानी टूटना", myth: "हल्का खून बहला पर घर में आराम कइला से रुक जाई।", truth: "गर्भावस्था में कबो भी खून बहल या बिना दर्द के पानी टूटना बड़ा आपातकाल ह।", tip: "एको मिनट देरी मत करीं — तुरंत 102 बुला के अस्पताल पहुँचीं।" },
+        { cat: "सुरक्षित प्रसव", title: "जननी सुरक्षा योजना (JSY)", myth: "सरकारी अस्पताल में प्रसव पर कवनो मदद ना मिलेला।", truth: "ग्रामीण क्षेत्र में सरकारी अस्पताल में प्रसव पर ₹1,400 सीधे बैंक खाते में आ JSSK के तहत सब इलाज मुफ्त मिलेला।", tip: "अपना आधार, बैंक पासबुक आ MCP कार्ड पहिले से तैयार रखीं।" },
+        { cat: "पोषण", title: "दिन में आराम आ भारी काम", myth: "गर्भावस्था में भारी पानी-लकड़ी ढोए से प्रसव आसान होला।", truth: "गलत! भारी बोझ उठावे से समय से पहिले प्रसव या खून बहने के खतरा बढ़ जाला।", tip: "हल्का टहलना अच्छा बा, लेकिन दिन में 2 घंटा आ रात में 8 घंटा आराम जरूर करीं।" },
+        { cat: "खतरे के लक्षण", title: "प्रसव के बाद तेज बुखार", myth: "प्रसव के बाद बुखार के हवा-बयार मान के घर में झाड़-फूँक करावल।", truth: "ई गंभीर संक्रमण (Sepsis) ह, जवन समय पर दवा ना मिलला से जानलेवा बन सकेला।", tip: "प्रसव के 42 दिन तक बुखार, तेज पेट दर्द या बदबूदार स्राव पर तुरंत डॉक्टर से मिलीं।" }
+      ];
+
+      /* =====================================================================
+         BIRTH PREPAREDNESS CHECKLIST (INTERACTIVE FOR FIELD VISITS)
+         ===================================================================== */
+      const PREP_ITEMS = [
+        "102 मुफ्त एम्बुलेंस आ आशा दीदी के फोन नंबर घर में लिख के रखल बा",
+        "नजदीकी सरकारी अस्पताल (PHC/CHC/सदर अस्पताल गोपालगंज) के पहचान हो गइल बा",
+        "MCP (मातृ-शिशु सुरक्षा) कार्ड, आधार आ बैंक पासबुक एक थैला में तैयार बा",
+        "आपातकाल खातिर कुछ नकद पैसा अलग बचा के रखल बा",
+        "परिवार में 1–2 खून देवे वाला (Blood Donor) के पहचान कर लिहल गइल बा",
+        "माँ आ नवजात बच्चा खातिर साफ-सुथरा सूती कपड़ा धोके तैयार रखल बा",
+        "प्रसव के बाद कम से कम 48 घंटा अस्पताल में रुके खातिर परिवार तैयार बा"
+      ];
+
+      /* =====================================================================
+         PERSISTENT STATE
+         ===================================================================== */
+      const STORE_KEY = "gopalganj_matritva_kbc_v1";
+      let app = { bestScore: 0, learned: 0, theme: "dark", sound: true, voice: true, prepDone: {} };
+
+      function loadApp() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (raw) app = { ...app, ...JSON.parse(raw) };
+        } catch (e) {}
+      }
+      function saveApp() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(app)); } catch (e) {}
+      }
+      function updateHUD() {
+        document.getElementById("hud-score").textContent = "🏆 सम्मान: " + app.bestScore.toLocaleString("en-IN");
+        document.getElementById("hud-badges").textContent = "🌸 " + app.learned + " सीख";
+      }
+
+      /* =====================================================================
+         TOAST, CONFETTI & FESTIVE MARIGOLD-LOTUS CANVAS VFX
+         ===================================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function fireConfetti(count) {
+        const canvas = document.getElementById("confetti-canvas");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ["#fbbf24", "#f43f5e", "#2dd4bf", "#34d399", "#fb923c"];
+        const pts = Array.from({ length: count || 60 }, (_, i) => ({
+          x: canvas.width * (0.25 + Math.random() * 0.5),
+          y: canvas.height * 0.35,
+          vx: (Math.random() - 0.5) * 13,
+          vy: -Math.random() * 12 - 3,
+          sz: Math.random() * 7 + 4,
+          c: colors[i % colors.length],
+          r: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 16,
+          life: 68 + Math.random() * 28
+        }));
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          pts.forEach(p => {
+            if (p.life <= 0) return;
+            alive = true;
+            p.x += p.vx; p.y += p.vy; p.vy += 0.33; p.r += p.vr; p.life--;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.r * Math.PI / 180);
+            ctx.globalAlpha = Math.max(0, p.life / 80);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.sz / 2, -p.sz / 2, p.sz, p.sz * 0.65);
+            ctx.restore();
+          });
+          if (alive) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      let festiveBoost = 1;
+      let vfxTimer = null;
+      function triggerVFX(type) {
+        const el = document.getElementById("vfx-flash");
+        if (!el) return;
+        el.className = "vfx-flash";
+        void el.offsetWidth;
+        el.classList.add("burst-" + type);
+        festiveBoost = type === "correct" ? 5.5 : 3.2;
+        if (vfxTimer) clearTimeout(vfxTimer);
+        vfxTimer = setTimeout(() => { el.className = "vfx-flash"; }, 920);
+      }
+
+      function initFestiveCanvas() {
+        const canvas = document.getElementById("festive-bg-canvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let W = 0, H = 0;
+        function resize() {
+          W = canvas.width = window.innerWidth;
+          H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const colors = ["#fbbf24", "#fb923c", "#f43f5e", "#2dd4bf", "#fde047"];
+        const petals = Array.from({ length: 48 }, (_, i) => ({
+          x: Math.random() * 1400,
+          y: Math.random() * 900,
+          r: Math.random() * 4.2 + 2.2,
+          vy: Math.random() * 0.6 + 0.3,
+          vx: (Math.random() - 0.5) * 0.5,
+          ang: Math.random() * Math.PI * 2,
+          c: colors[i % colors.length]
+        }));
+        let lotusAng = 0;
+
+        function draw() {
+          ctx.clearRect(0, 0, W, H);
+          const vLvl = HOST_VOICE.getVoiceLevel();
+          festiveBoost += (1 - festiveBoost) * 0.045;
+          const speed = festiveBoost + vLvl * 1.8;
+
+          // Live voice-reactive equalizer update
+          const eqEl = document.getElementById("voice-eq");
+          if (eqEl) {
+            const bars = eqEl.children;
+            const t = performance.now() * 0.012;
+            for (let b = 0; b < bars.length; b++) {
+              const h = vLvl > 0.02
+                ? Math.max(4, Math.min(22, 4 + vLvl * 18 * (0.55 + 0.45 * Math.sin(t + b * 1.15))))
+                : 4;
+              bars[b].style.height = h.toFixed(1) + "px";
+            }
+          }
+
+          // Subtle rotating Mithila Lotus Mandala ring pulsing with anchor voice
+          const cx = W * 0.5, cy = H * 0.45;
+          lotusAng += 0.003 + vLvl * 0.015;
+          const rad = Math.min(W, H) * (0.28 + vLvl * 0.04);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(lotusAng);
+          ctx.strokeStyle = vLvl > 0.05 ? "rgba(251, 191, 36, 0.22)" : "rgba(251, 191, 36, 0.09)";
+          ctx.lineWidth = 1.5 + vLvl * 1.8;
+          ctx.setLineDash([12, 16]);
+          ctx.beginPath();
+          ctx.arc(0, 0, rad, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Floating marigold / lotus sparkles
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.y += p.vy * speed;
+            p.x += p.vx + Math.sin(p.ang) * 0.35;
+            p.ang += 0.02;
+            if (p.y > H + 12) { p.y = -12; p.x = Math.random() * W; }
+            if (p.x > W + 12) p.x = -12;
+            if (p.x < -12) p.x = W + 12;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.ang);
+            ctx.fillStyle = p.c;
+            ctx.globalAlpha = 0.42 + vLvl * 0.32;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.35, p.r * 0.72, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
+
+      /* =====================================================================
+         VIEW 1: KBC सुरक्षित मातृत्व हॉटसीट ENGINE
+         ===================================================================== */
+      let kbc = {
+        active: false,
+        timed: false, // Default relaxed for rural mothers, toggleable to 45s clock!
+        catFilter: "all",
+        deck: [],
+        backup: [],
+        lvl: 0,
+        safeVal: 0,
+        locked: false,
+        answered: false,
+        eliminated: [],
+        timeLeft: 45,
+        timerId: null,
+        lifelines: { fifty: false, poll: false, expert: false, flip: false }
+      };
+
+      function stopKBCTimer() {
+        if (kbc.timerId) { clearInterval(kbc.timerId); kbc.timerId = null; }
+      }
+
+      function renderLadder() {
+        const box = document.getElementById("ladder-list");
+        document.getElementById("ladder-safe-tag").textContent = "सुरक्षित: " + kbc.safeVal.toLocaleString("en-IN");
+        box.innerHTML = LADDER.map((st, idx) => {
+          let cls = "ladder-step";
+          if (st.safe) cls += " safe";
+          if (kbc.active && idx === kbc.lvl) cls += " current";
+          else if (idx < kbc.lvl) cls += " passed";
+          return '<div class="' + cls + '"><span>' + st.lvl + '. ' + (st.safe ? "🛡️ " : "") + '</span><span>' + st.label + '</span></div>';
+        }).join("");
+      }
+      function renderKBCStart() {
+        stopKBCTimer();
+        HOST_VOICE.stop();
+        kbc.active = false;
+        kbc.lvl = 0;
+        kbc.safeVal = 0;
+        renderLadder();
+
+        const cats = ["all", "खतरे के लक्षण", "खून व आयरन", "जाँच (ANC)", "सुरक्षित प्रसव", "पोषण व आराम", "आपातकाल (102)"];
+        const catOpts = cats.map(c =>
+          '<option value="' + c + '"' + (kbc.catFilter === c ? " selected" : "") + '>' +
+          (c === "all" ? "🌸 सभे विषय (संपूर्ण सुरक्षित मातृत्व खेल)" : "🩺 " + c) + '</option>'
+        ).join("");
+
+        document.getElementById("kbc-stage").innerHTML =
+          '<div style="text-align:center; padding:18px 8px;">' +
+            '<div style="font-size:3.2rem; margin-bottom:6px;" class="svg-bob">🤱🌸🏆</div>' +
+            '<span class="badge b-gold">पिरामल फाउंडेशन • गोपालगंज, बिहार (जागरूकता मंच)</span>' +
+            '<h1 style="font-size:1.65rem; font-weight:900; margin:10px 0 6px;">सुरक्षित मातृत्व — KBC स्वास्थ्य मंच</h1>' +
+            '<p style="color:var(--text-soft); font-size:0.96rem; max-width:560px; margin:0 auto 20px;">' +
+              'प्रणाम दीदी! खेलत-हँसत 15 आसान सवाल के जवाब दीहीं आ सीख लीं कि <strong>गर्भवती माँ आ नन्हा बाबू के जान कइसे बचावल जाव</strong>। भोजपुरी-हिंदी आवाज़ में पूरा खेल सुनीं!' +
+            '</p>' +
+            '<div style="max-width:440px; margin:0 auto 18px; display:flex; flex-direction:column; gap:10px;">' +
+              '<select id="kbc-cat-select" class="input-ctrl">' + catOpts + '</select>' +
+              '<div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">' +
+                '<button type="button" class="chip ' + (!kbc.timed ? "active" : "") + '" id="kbc-mode-chill">🧘 आराम से खेलीं (बिना घड़ी)</button>' +
+                '<button type="button" class="chip ' + (kbc.timed ? "active" : "") + '" id="kbc-mode-timed">⏱️ KBC घड़ी (45 सेकंड)</button>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="btn btn-gold" id="btn-kbc-play" style="padding:14px 32px; font-size:1.06rem; border-radius:999px;">🎬 हॉटसीट पर बैठीं आ शुरू करीं!</button>' +
+          '</div>';
+
+        document.getElementById("kbc-cat-select").addEventListener("change", e => { kbc.catFilter = e.target.value; });
+        document.getElementById("kbc-mode-chill").addEventListener("click", () => { SFX.click(); kbc.timed = false; renderKBCStart(); });
+        document.getElementById("kbc-mode-timed").addEventListener("click", () => { SFX.click(); kbc.timed = true; renderKBCStart(); });
+        document.getElementById("btn-kbc-play").addEventListener("click", startKBCGame);
+      }
+
+      function startKBCGame() {
+        HOST_VOICE.unlock();
+        SFX.kbcIntro();
+        const shuffle = arr => arr.slice().sort(() => Math.random() - 0.5);
+        let ordered;
+        if (kbc.catFilter === "all") {
+          const easy = shuffle(KBC_BANK.filter(q => q.diff === 1));
+          const med = shuffle(KBC_BANK.filter(q => q.diff === 2));
+          const hard = shuffle(KBC_BANK.filter(q => q.diff === 3));
+          ordered = [...easy, ...med, ...hard];
+        } else {
+          const matched = shuffle(KBC_BANK.filter(q => q.cat === kbc.catFilter));
+          const rest = shuffle(KBC_BANK.filter(q => q.cat !== kbc.catFilter));
+          ordered = [...matched, ...rest];
+        }
+        kbc.deck = ordered.slice(0, 15);
+        kbc.backup = ordered.slice(15);
+        kbc.active = true;
+        kbc.lvl = 0;
+        kbc.safeVal = 0;
+        kbc.lifelines = { fifty: false, poll: false, expert: false, flip: false };
+        loadKBCQuestion(true);
+      }
+
+      function loadKBCQuestion(isFirst) {
+        HOST_VOICE.unlock();
+        stopKBCTimer();
+        kbc.locked = false;
+        kbc.answered = false;
+        kbc.eliminated = [];
+        kbc.timeLeft = kbc.lvl < 10 ? 45 : 0;
+        renderLadder();
+        renderKBCStage();
+        if (!isFirst) SFX.chime();
+
+        const q = kbc.deck[kbc.lvl];
+        const step = LADDER[kbc.lvl];
+        if (isFirst) {
+          HOST_VOICE.prefetchQuestion(q, step);
+          HOST_VOICE.speak(ANCHOR_CLIPS.welcome, ANCHOR_CLIPS.welcome, false);
+          HOST_VOICE.speakQuestion(q, step, true);
+        } else {
+          HOST_VOICE.speakQuestion(q, step, false);
+        }
+
+        // Pre-fetch next 2 questions for 0ms lag
+        if (kbc.lvl + 1 < kbc.deck.length && LADDER[kbc.lvl + 1]) {
+          HOST_VOICE.prefetchQuestion(kbc.deck[kbc.lvl + 1], LADDER[kbc.lvl + 1]);
+        }
+        if (kbc.lvl + 2 < kbc.deck.length && LADDER[kbc.lvl + 2]) {
+          setTimeout(() => {
+            if (kbc.active) HOST_VOICE.prefetchQuestion(kbc.deck[kbc.lvl + 2], LADDER[kbc.lvl + 2]);
+          }, 900);
+        }
+
+        if (kbc.timed && kbc.timeLeft > 0) {
+          const maxT = kbc.timeLeft;
+          kbc.timerId = setInterval(() => {
+            if (kbc.locked || kbc.answered) { stopKBCTimer(); return; }
+            kbc.timeLeft--;
+            SFX.tick(kbc.timeLeft <= 10);
+            if (kbc.timeLeft === 10) HOST_VOICE.speak(ANCHOR_CLIPS.tenSec, ANCHOR_CLIPS.tenSec, false);
+            const numEl = document.getElementById("kbc-timer-num");
+            const arcEl = document.getElementById("kbc-timer-arc");
+            if (numEl) {
+              numEl.textContent = kbc.timeLeft;
+              numEl.classList.toggle("danger", kbc.timeLeft <= 10);
+            }
+            if (arcEl) {
+              const circ = 2 * Math.PI * 21;
+              arcEl.style.strokeDashoffset = (circ * (1 - kbc.timeLeft / maxT)).toFixed(1);
+            }
+            if (kbc.timeLeft <= 0) {
+              stopKBCTimer();
+              SFX.wrong();
+              triggerVFX("wrong");
+              HOST_VOICE.speak(
+                "अरे दीदी, समय पूरा हो गइल, कवनो बात नइखे! रउआ बहुत अच्छा खेलनी, अगली बार फेर से शुरू करीं!",
+                "Are didi, samay poora ho gayil!"
+              );
+              finishKBC(false, "⏰ समय पूरा भइल! चिंता मत करीं, हर खेल से नया जानकारी मिलेला।");
+            }
+          }, 1000);
+        }
+      }
+
+      function renderKBCStage() {
+        const q = kbc.deck[kbc.lvl];
+        const step = LADDER[kbc.lvl];
+        const letters = ["A", "B", "C", "D"];
+        const circ = (2 * Math.PI * 21).toFixed(1);
+
+        const timerHtml = (kbc.timed && kbc.timeLeft > 0)
+          ? '<div class="timer-ring">' +
+              '<svg width="50" height="50" viewBox="0 0 50 50">' +
+                '<circle cx="25" cy="25" r="21" fill="none" stroke="var(--surface-2)" stroke-width="4"/>' +
+                '<circle id="kbc-timer-arc" cx="25" cy="25" r="21" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="' + circ + '" stroke-dashoffset="0"/>' +
+              '</svg>' +
+              '<span class="timer-num" id="kbc-timer-num">' + kbc.timeLeft + '</span>' +
+            '</div>'
+          : '<span class="badge b-teal">🧘 आराम से सोचीं</span>';
+
+        document.getElementById("kbc-stage").innerHTML =
+          '<div class="kbc-top-strip">' +
+            '<div class="lifeline-bar">' +
+              '<button type="button" class="lifeline-btn ' + (kbc.lifelines.fifty ? "used" : "") + '" id="ll-fifty" ' + (kbc.lifelines.fifty ? "disabled" : "") + '>✂️ 50:50</button>' +
+              '<button type="button" class="lifeline-btn ' + (kbc.lifelines.poll ? "used" : "") + '" id="ll-poll" ' + (kbc.lifelines.poll ? "disabled" : "") + '>📊 गाँव की राय</button>' +
+              '<button type="button" class="lifeline-btn ' + (kbc.lifelines.expert ? "used" : "") + '" id="ll-expert" ' + (kbc.lifelines.expert ? "disabled" : "") + '>👩‍⚕️ आशा दीदी</button>' +
+              '<button type="button" class="lifeline-btn ' + (kbc.lifelines.flip ? "used" : "") + '" id="ll-flip" ' + (kbc.lifelines.flip ? "disabled" : "") + '>🔄 सवाल बदलीं</button>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; gap:9px;">' +
+              '<div class="voice-eq" id="voice-eq" title="एंकर आवाज़ लाइव">' +
+                '<span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>' +
+              '</div>' +
+              '<button type="button" class="icon-pill" id="btn-replay-voice" title="सवाल दोबारा सुनीं">🔊</button>' +
+              timerHtml +
+            '</div>' +
+          '</div>' +
+
+          '<div class="kbc-q-box">' +
+            '<div class="kbc-q-meta">' +
+              '<span class="badge b-gold">सवाल ' + step.lvl + ' • ' + step.label + '</span>' +
+              '<span class="badge b-magenta">🩺 ' + q.cat + '</span>' +
+            '</div>' +
+            '<div class="kbc-q-text">' + q.q + '</div>' +
+          '</div>' +
+
+          '<div class="kbc-opts" id="kbc-opts">' +
+            q.opts.map((o, i) =>
+              '<button type="button" class="kbc-opt" data-idx="' + i + '">' +
+                '<span class="opt-letter">' + letters[i] + '</span>' +
+                '<span>' + o + '</span>' +
+              '</button>'
+            ).join("") +
+          '</div>' +
+
+          '<div id="kbc-extra"></div>';
+
+        document.querySelectorAll("#kbc-opts .kbc-opt").forEach(btn => {
+          btn.addEventListener("click", () => lockKBCAnswer(Number(btn.getAttribute("data-idx"))));
+        });
+        document.getElementById("ll-fifty").addEventListener("click", useFifty);
+        document.getElementById("ll-poll").addEventListener("click", usePoll);
+        document.getElementById("ll-expert").addEventListener("click", useExpert);
+        document.getElementById("ll-flip").addEventListener("click", useFlip);
+        document.getElementById("btn-replay-voice").addEventListener("click", () => {
+          HOST_VOICE.unlock();
+          SFX.click();
+          if (!HOST_VOICE.isEnabled()) { showToast("🎙️ ऊपर से आवाज़ चालू करीं!"); return; }
+          HOST_VOICE.speakQuestion(q, step);
+        });
+      }
+
+      function lockKBCAnswer(pick) {
+        if (kbc.locked || kbc.answered) return;
+        kbc.locked = true;
+        stopKBCTimer();
+        SFX.lock();
+        triggerVFX("lock");
+
+        const pickLetter = ["A", "B", "C", "D"][pick];
+        const btns = document.querySelectorAll("#kbc-opts .kbc-opt");
+        btns.forEach(b => b.disabled = true);
+        btns[pick].classList.add("locking");
+        showToast("🔒 ऑप्शन " + pickLetter + " लॉक भइल!");
+
+        const q = kbc.deck[kbc.lvl];
+        let revealed = false;
+
+        function revealOutcome() {
+          if (revealed) return;
+          revealed = true;
+          btns[pick].classList.remove("locking");
+          kbc.answered = true;
+          const isRight = pick === q.ans;
+          btns[q.ans].classList.add("correct");
+          if (!isRight) btns[pick].classList.add("wrong");
+
+          const step = LADDER[kbc.lvl];
+          if (isRight) {
+            if (step.safe) kbc.safeVal = step.val;
+            if (step.val > app.bestScore) app.bestScore = step.val;
+            app.learned++;
+            saveApp();
+            updateHUD();
+            if (kbc.lvl === 14) {
+              SFX.victory();
+              triggerVFX("correct");
+              fireConfetti(140);
+              HOST_VOICE.speak(
+                "अद्भुत दीदी! बहुत-बहुत बधाई! रउआ बन गइनी गोपालगंज के सुरक्षित मातृत्व स्वास्थ्य रत्न! अब रउआ हर गर्भवती बहन के सही राह दिखा सकत बानी!",
+                "Adbhut didi! Bahut badhai!"
+              );
+            } else {
+              SFX.correct();
+              triggerVFX("correct");
+              if (step.safe) fireConfetti(70);
+              const cheer = ANCHOR_CLIPS.cheers[kbc.lvl % ANCHOR_CLIPS.cheers.length];
+              HOST_VOICE.speak(cheer, cheer);
+            }
+          } else {
+            SFX.wrong();
+            triggerVFX("wrong");
+            HOST_VOICE.speak(ANCHOR_CLIPS.wrong, ANCHOR_CLIPS.wrong);
+          }
+
+          const nextBtn = isRight
+            ? (kbc.lvl === 14
+                ? '<button type="button" class="btn btn-gold" id="btn-kbc-next">👑 स्वास्थ्य रत्न सम्मान लीं!</button>'
+                : '<button type="button" class="btn btn-gold" id="btn-kbc-next">अगला सवाल (' + LADDER[kbc.lvl + 1].label + ') →</button>')
+            : '<button type="button" class="btn btn-teal" id="btn-kbc-next">आगे सीखत रहीं / परिणाम देखीं →</button>';
+
+          document.getElementById("kbc-extra").innerHTML =
+            '<div class="intel-panel">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+                '<strong style="font-size:1.02rem; color:' + (isRight ? "var(--emerald)" : "var(--magenta)") + ';">' +
+                  (isRight ? '✅ बिल्कुल सही जवाब दीदी! (' + step.label + ')' : '💡 सही जवाब बा: ऑप्शन ' + ["A", "B", "C", "D"][q.ans]) +
+                '</strong>' +
+                nextBtn +
+              '</div>' +
+              '<div class="intel-grid">' +
+                '<div class="callout c-danger"><div class="callout-title">⚠️ पुरानी भ्रांति / खतरा</div>' + q.myth + '</div>' +
+                '<div class="callout c-safe"><div class="callout-title">💚 जान बचावे वाला उपाय</div>' + q.tip + '</div>' +
+              '</div>' +
+            '</div>';
+
+          document.getElementById("btn-kbc-next").addEventListener("click", () => {
+            HOST_VOICE.unlock();
+            SFX.click();
+            if (isRight) {
+              if (kbc.lvl === 14) finishKBC(true, "👑 बधाई हो दीदी! रउआ 'गोपालगंज सुरक्षित मातृत्व रत्न' जीत लेनी!");
+              else { kbc.lvl++; loadKBCQuestion(false); }
+            } else {
+              finishKBC(false, "रउआ बहुत जरूरी जानकारी सीखनी! सुरक्षित पड़ाव: " + kbc.safeVal.toLocaleString("en-IN") + " अंक।");
+            }
+          });
+        }
+
+        if (HOST_VOICE.isEnabled()) {
+          const fallbackTimer = setTimeout(revealOutcome, 3200);
+          HOST_VOICE.speak(ANCHOR_CLIPS.lock[pickLetter], ANCHOR_CLIPS.lock[pickLetter], false, {
+            onDone: () => {
+              clearTimeout(fallbackTimer);
+              setTimeout(revealOutcome, 180);
+            }
+          });
+        } else {
+          setTimeout(revealOutcome, 1200);
+        }
+      }
+
+      function useFifty() {
+        if (kbc.lifelines.fifty || kbc.locked || kbc.answered) return;
+        kbc.lifelines.fifty = true;
+        SFX.lifeline();
+        triggerVFX("lifeline");
+        HOST_VOICE.speak(ANCHOR_CLIPS.fifty, ANCHOR_CLIPS.fifty);
+        const q = kbc.deck[kbc.lvl];
+        const wrongs = [0, 1, 2, 3].filter(i => i !== q.ans).sort(() => Math.random() - 0.5).slice(0, 2);
+        kbc.eliminated = wrongs;
+        const btns = document.querySelectorAll("#kbc-opts .kbc-opt");
+        wrongs.forEach(i => { btns[i].classList.add("eliminated"); btns[i].disabled = true; });
+        const ll = document.getElementById("ll-fifty");
+        ll.classList.add("used"); ll.disabled = true;
+        showToast("✂️ 50:50 से 2 गलत ऑप्शन हट गइल!");
+      }
+
+      function usePoll() {
+        if (kbc.lifelines.poll || kbc.locked || kbc.answered) return;
+        kbc.lifelines.poll = true;
+        SFX.lifeline();
+        triggerVFX("lifeline");
+        HOST_VOICE.speak(ANCHOR_CLIPS.poll, ANCHOR_CLIPS.poll);
+        const q = kbc.deck[kbc.lvl];
+        const ll = document.getElementById("ll-poll");
+        ll.classList.add("used"); ll.disabled = true;
+
+        const pcts = [0, 0, 0, 0];
+        const rightPct = 60 + Math.floor(Math.random() * 22);
+        pcts[q.ans] = rightPct;
+        let rem = 100 - rightPct;
+        const others = [0, 1, 2, 3].filter(i => i !== q.ans && !kbc.eliminated.includes(i));
+        others.forEach((idx, n) => {
+          if (n === others.length - 1) pcts[idx] = rem;
+          else { const v = Math.floor(Math.random() * rem); pcts[idx] = v; rem -= v; }
+        });
+        const letters = ["A", "B", "C", "D"];
+        document.getElementById("kbc-extra").innerHTML =
+          '<div class="poll-box">' +
+            '<strong style="color:var(--teal); font-size:0.9rem;">📊 गाँव के सखी-सहेली लोग के राय:</strong>' +
+            '<div class="poll-bars">' +
+              pcts.map((p, i) =>
+                '<div class="poll-col">' +
+                  '<span style="font-size:0.8rem; font-weight:900; color:var(--gold);">' + p + '%</span>' +
+                  '<div class="poll-bar" style="height:' + Math.max(8, p) + '%;"></div>' +
+                  '<span style="font-size:0.82rem; font-weight:900;">' + letters[i] + '</span>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>';
+      }
+
+      function useExpert() {
+        if (kbc.lifelines.expert || kbc.locked || kbc.answered) return;
+        kbc.lifelines.expert = true;
+        SFX.lifeline();
+        triggerVFX("lifeline");
+        const q = kbc.deck[kbc.lvl];
+        HOST_VOICE.speak("आशा दीदी बतावत बाड़ी — " + q.expert, q.expert);
+        const ll = document.getElementById("ll-expert");
+        ll.classList.add("used"); ll.disabled = true;
+        document.getElementById("kbc-extra").innerHTML =
+          '<div class="callout c-gold" style="margin-top:14px;">' +
+            '<div class="callout-title">👩‍⚕️ आशा दीदी के सलाह</div>' + q.expert +
+          '</div>';
+      }
+
+      function useFlip() {
+        if (kbc.lifelines.flip || kbc.locked || kbc.answered) return;
+        kbc.lifelines.flip = true;
+        SFX.lifeline();
+        triggerVFX("lifeline");
+        if (kbc.backup.length > 0) {
+          kbc.deck[kbc.lvl] = kbc.backup.shift();
+          showToast("🔄 सवाल बदल गइल!");
+          HOST_VOICE.prefetchQuestion(kbc.deck[kbc.lvl], LADDER[kbc.lvl]);
+          HOST_VOICE.speak(ANCHOR_CLIPS.flip, ANCHOR_CLIPS.flip, false, {
+            onDone: () => loadKBCQuestion(false)
+          });
+        } else {
+          showToast("अब कवनो अतिरिक्त सवाल नइखे!");
+        }
+      }
+
+      function finishKBC(won, msg) {
+        stopKBCTimer();
+        kbc.active = false;
+        renderLadder();
+        document.getElementById("kbc-stage").innerHTML =
+          '<div style="text-align:center; padding:26px 10px;">' +
+            '<div style="font-size:3.2rem; margin-bottom:8px;">' + (won ? "👑🌸🎉" : "🤱💛") + '</div>' +
+            '<h2 style="font-size:1.5rem; font-weight:900; color:var(--gold);">' + (won ? "गोपालगंज स्वास्थ्य रत्न!" : "बढ़िया कोशिश दीदी!") + '</h2>' +
+            '<p style="font-size:1.02rem; color:var(--text-soft); max-width:500px; margin:10px auto 22px;">' + msg + '</p>' +
+            '<div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-gold" id="btn-kbc-replay">🔄 फेर से खेलीं</button>' +
+              '<button type="button" class="btn btn-teal" id="btn-kbc-golab">🩺 स्वास्थ्य जाँच लैब देखीं</button>' +
+            '</div>' +
+          '</div>';
+        document.getElementById("btn-kbc-replay").addEventListener("click", () => { SFX.click(); renderKBCStart(); });
+        document.getElementById("btn-kbc-golab").addEventListener("click", () => { SFX.click(); switchView("lab"); });
+      }
+
+      /* =====================================================================
+         VIEW 2: 4 INTERACTIVE MATERNAL HEALTH LABS
+         ===================================================================== */
+      let activeLab = "hb";
+      let labState = {
+        hb: 11.2,
+        month: 4,
+        sys: 120,
+        dia: 80,
+        thali: ["saag", "gur", "lemon"]
+      };
+
+      const FOODS = [
+        { id: "saag",  label: "🥬 पालक/चना साग", iron: 30, boost: 0, block: 0 },
+        { id: "gur",   label: "🟤 गुड़-चना",      iron: 30, boost: 0, block: 0 },
+        { id: "dal",   label: "🍲 गाढ़ी दाल",     iron: 20, boost: 0, block: 0 },
+        { id: "egg",   label: "🥚 अंडा / सोयाबीन", iron: 20, boost: 0, block: 0 },
+        { id: "lemon", label: "🍋 नींबू / आँवला",  iron: 5,  boost: 25, block: 0 },
+        { id: "tea",   label: "☕ चाय (साथ में)", iron: 0,  boost: 0, block: 45, warn: true }
+      ];
+
+      function renderActiveLab() {
+        const svgBox = document.getElementById("lab-svg-box");
+        const ctrlBox = document.getElementById("lab-controls-box");
+
+        if (activeLab === "hb") {
+          const hb = labState.hb;
+          let status = "सुरक्षित (सामान्य)", col = "#34d399", action = "बहुत बढ़िया! रोज 1 आयरन गोली आ पौष्टिक खाना जारी रखीं।";
+          if (hb < 7) {
+            status = "अति गंभीर खतरा (Severe Anemia!)"; col = "#f43f5e";
+            action = "तुरंत सदर अस्पताल गोपालगंज जाईं! डॉक्टर के देखरेख में इलाज आ जरूरत पर खून चढ़ावल जान बचाई।";
+          } else if (hb < 10) {
+            status = "मध्यम एनीमिया (खतरा)"; col = "#fb923c";
+            action = "डॉक्टर के सलाह से रोज 2 आयरन गोली (या आयरन सुई/IV) आ गुड़-चना, साग खाईं।";
+          } else if (hb < 11) {
+            status = "हल्का एनीमिया (ध्यान दीं)"; col = "#fbbf24";
+            action = "रोज आयरन गोली नींबू पानी के साथे लीं आ चाय से दूरी रखीं।";
+          }
+          const pct = Math.min(100, Math.max(8, ((hb - 4) / 10) * 100));
+          const dropH = (pct / 100) * 130;
+
+          svgBox.innerHTML =
+            '<svg viewBox="0 0 320 240">' +
+              '<path d="M 160 22 C 160 22 96 108 96 154 A 64 64 0 0 0 224 154 C 224 108 160 22 160 22 Z" fill="rgba(255,255,255,0.06)" stroke="' + col + '" stroke-width="3"/>' +
+              '<rect x="96" y="' + (218 - dropH).toFixed(1) + '" width="128" height="' + dropH.toFixed(1) + '" fill="' + col + '" fill-opacity="0.34" clip-path="url(#dropClip)"/>' +
+              '<defs><clipPath id="dropClip"><path d="M 160 22 C 160 22 96 108 96 154 A 64 64 0 0 0 224 154 C 224 108 160 22 160 22 Z"/></clipPath></defs>' +
+              '<text x="160" y="156" text-anchor="middle" fill="' + col + '" font-size="26" font-weight="900">' + hb.toFixed(1) + '</text>' +
+              '<text x="160" y="176" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">ग्राम / dL (Hb)</text>' +
+              '<text x="160" y="233" text-anchor="middle" fill="' + col + '" font-size="12" font-weight="900">' + status + '</text>' +
+            '</svg>';
+
+          ctrlBox.innerHTML =
+            '<div><span class="badge b-magenta">लैब 1 • एनीमिया बचाव</span><h2 style="font-size:1.2rem; margin-top:4px;">🩸 खून (Hb) जाँच मीटर</h2></div>' +
+            '<div class="slider-card"><div class="slider-top"><span>हिमोग्लोबिन (Hb) स्लाइड करीं</span><span style="color:' + col + ';">' + hb.toFixed(1) + ' g/dL</span></div>' +
+            '<input type="range" id="sl-hb" min="5" max="14" step="0.2" value="' + hb + '"/></div>' +
+            '<div class="metric-grid">' +
+              '<div class="metric-box"><div class="m-lbl">सुरक्षित लक्ष्य</div><div class="m-val" style="color:var(--emerald);">≥ 11.0 g/dL</div></div>' +
+              '<div class="metric-box"><div class="m-lbl">गंभीर खतरा</div><div class="m-val" style="color:var(--magenta);">&lt; 7.0 g/dL</div></div>' +
+            '</div>' +
+            '<div class="callout ' + (hb < 10 ? "c-danger" : "c-safe") + '"><div class="callout-title">👩‍⚕️ तुरंत सलाह</div>' + action + '</div>';
+
+          document.getElementById("sl-hb").addEventListener("input", e => {
+            SFX.slider(); labState.hb = parseFloat(e.target.value); renderActiveLab();
+          });
+        }
+        else if (activeLab === "month") {
+          const m = labState.month;
+          const info = [
+            { anc: "1ली जाँच (रजिस्ट्रेशन)", size: "दाना बराबर", todo: "आशा दीदी से MCP कार्ड बनवाईं, फोलिक एसिड गोली शुरू करीं, Td पहिलका टीका लगवाईं।" },
+            { anc: "1ली जाँच जारी", size: "बेर बराबर", todo: "उल्टी-चक्कर पर पानी-ओआरएस पीहीं, भारी काम मत करीं, Td दूसरका टीका (1 महीना बाद) लगवाईं।" },
+            { anc: "1ली तिमाही पूरी", size: "नींबू बराबर", todo: "खून, बीपी, शुगर, एचआईवी जाँच पूरा कराईं। हर 9 तारीख PMSMA में जाईं।" },
+            { anc: "2री जाँच (4था महीना)", size: "संतरा बराबर", todo: "अब रोज 1 लाल आयरन (IFA) आ 2 कैल्शियम गोली (2 घंटा अंतर पर) + 1 कृमिनाशक गोली शुरू करीं!" },
+            { anc: "2री तिमाही", size: "आम बराबर", todo: "रोज 1 अतिरिक्त पौष्टिक भोजन + दिन में 2 घंटा आराम। बच्चा के हल्का हलचल महसूस होई।" },
+            { anc: "2री जाँच पूरी", size: "पपीता बराबर", todo: "बीपी आ वजन जाँच कराईं। चेहरा या हाथ पर सूजन होखे त तुरंत डॉक्टर के देखाईं।" },
+            { anc: "3री जाँच (7वाँ महीना)", size: "नारियल बराबर", todo: "प्रसव के तैयारी शुरू करीं: 102 नंबर, अस्पताल पहचान, खून दाता आ साफ कपड़ा तैयार रखीं!" },
+            { anc: "3री जाँच जारी", size: "बड़ा नारियल", todo: "बच्चा के रोजाना हलचल (लात) गिनीं। कम लगे त तुरंत अस्पताल जाईं।" },
+            { anc: "4थी जाँच (9वाँ महीना)", size: "पूरा विकसित बाबू 👶", todo: "प्रसव दर्द या पानी टूटते ही 102 बुला के सरकारी अस्पताल जाईं आ 48 घंटा रुकीं!" }
+          ][m - 1];
+
+          const babyR = 14 + m * 6.5;
+          svgBox.innerHTML =
+            '<svg viewBox="0 0 320 235">' +
+              '<circle cx="160" cy="112" r="88" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 4"/>' +
+              '<circle cx="160" cy="112" r="' + babyR.toFixed(1) + '" fill="rgba(244,63,94,0.22)" stroke="#f43f5e" stroke-width="2.5" class="svg-glow"/>' +
+              '<text x="160" y="108" text-anchor="middle" font-size="26">' + (m >= 7 ? "👶" : (m >= 4 ? "🤰" : "🌸")) + '</text>' +
+              '<text x="160" y="132" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="900">महीना ' + m + ' / 9</text>' +
+              '<text x="160" y="222" text-anchor="middle" fill="#2dd4bf" font-size="12" font-weight="900">' + info.anc + ' • ' + info.size + '</text>' +
+            '</svg>';
+
+          ctrlBox.innerHTML =
+            '<div><span class="badge b-gold">लैब 2 • 9 महीने के देखभाल</span><h2 style="font-size:1.2rem; margin-top:4px;">📅 गर्भावस्था सफर ट्रैकर</h2></div>' +
+            '<div class="slider-card"><div class="slider-top"><span>महीना चुनीं (1 से 9)</span><span style="color:var(--gold);">' + m + 'वाँ महीना</span></div>' +
+            '<input type="range" id="sl-month" min="1" max="9" step="1" value="' + m + '"/></div>' +
+            '<div class="callout c-teal"><div class="callout-title">🩺 एह महीना के जरूरी काम</div>' + info.todo + '</div>';
+
+          document.getElementById("sl-month").addEventListener("input", e => {
+            SFX.slider(); labState.month = parseInt(e.target.value, 10); renderActiveLab();
+          });
+        }
+        else if (activeLab === "bp") {
+          const { sys, dia } = labState;
+          const isDanger = sys >= 140 || dia >= 90;
+          const isSevere = sys >= 160 || dia >= 110;
+          const col = isSevere ? "#f43f5e" : (isDanger ? "#fb923c" : "#34d399");
+          const msg = isSevere
+            ? "🚨 अति गंभीर हाई बीपी! झटका (Eclampsia) के सीधा खतरा — अभी तुरंत 102 बुला के सदर अस्पताल जाईं!"
+            : (isDanger
+                ? "⚠️ हाई बीपी (140/90 से ऊपर)! ई प्री-एक्लैम्पसिया के संकेत ह — तुरंत डॉक्टर से दवाई आ पेशाब जाँच कराईं।"
+                : "✅ बीपी सामान्य बा! हर ANC जाँच आ 9 तारीख (PMSMA) पर बीपी जरूर नपवाईं।");
+
+          svgBox.innerHTML =
+            '<svg viewBox="0 0 320 235">' +
+              '<rect x="52" y="34" width="216" height="142" rx="22" fill="rgba(255,255,255,0.05)" stroke="' + col + '" stroke-width="3"/>' +
+              '<text x="160" y="72" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-weight="800">ब्लड प्रेशर (BP)</text>' +
+              '<text x="160" y="122" text-anchor="middle" fill="' + col + '" font-size="36" font-weight="900" class="svg-glow">' + sys + ' / ' + dia + '</text>' +
+              '<text x="160" y="152" text-anchor="middle" fill="currentColor" font-size="11">mmHg</text>' +
+              '<text x="160" y="212" text-anchor="middle" fill="' + col + '" font-size="13" font-weight="900">' + (isDanger ? "⚠️ हाई बीपी खतरा!" : "✅ सुरक्षित बीपी") + '</text>' +
+            '</svg>';
+
+          ctrlBox.innerHTML =
+            '<div><span class="badge b-magenta">लैब 3 • झटका (Eclampsia) बचाव</span><h2 style="font-size:1.2rem; margin-top:4px;">🩺 बी.पी. खतरा मीटर</h2></div>' +
+            '<div class="slider-card"><div class="slider-top"><span>ऊपर वाला BP (Systolic)</span><span style="color:' + col + ';">' + sys + '</span></div><input type="range" id="sl-sys" min="90" max="180" step="5" value="' + sys + '"/></div>' +
+            '<div class="slider-card"><div class="slider-top"><span>नीचे वाला BP (Diastolic)</span><span style="color:' + col + ';">' + dia + '</span></div><input type="range" id="sl-dia" min="60" max="120" step="5" value="' + dia + '"/></div>' +
+            '<div class="callout ' + (isDanger ? "c-danger" : "c-safe") + '"><div class="callout-title">🩺 डॉक्टर के निर्देश</div>' + msg + '</div>';
+
+          document.getElementById("sl-sys").addEventListener("input", e => { SFX.slider(); labState.sys = parseInt(e.target.value, 10); renderActiveLab(); });
+          document.getElementById("sl-dia").addEventListener("input", e => { SFX.slider(); labState.dia = parseInt(e.target.value, 10); renderActiveLab(); });
+        }
+        else {
+          // LAB 4: BIHAR IRON-RICH THALI BUILDER
+          let iron = 0, boost = 0, block = 0;
+          labState.thali.forEach(id => {
+            const f = FOODS.find(x => x.id === id);
+            if (f) { iron += f.iron; boost += f.boost; block += f.block; }
+          });
+          const score = Math.max(0, Math.min(100, iron + (iron > 0 ? boost : 0) - block));
+          const col = score >= 75 ? "#34d399" : (score >= 45 ? "#fbbf24" : "#f43f5e");
+          const hasTea = labState.thali.includes("tea");
+          const tip = hasTea
+            ? "⚠️ अरे दीदी! थाली में चाय आ गइल — चाय खाना आ आयरन गोली के ताकत आधा रोक देला! चाय के खाना से 2 घंटा अलग रखीं।"
+            : (score >= 75
+                ? "🌟 वाह! एकदम सुपर आयरन थाली! साग + गुड़-चना + नींबू से खून तेजी से बढ़ी!"
+                : "💡 थाली में पालक साग, गुड़-चना आ नींबू जोड़ के देखीं कि खून के ताकत कइसे बढ़ेला!");
+
+          svgBox.innerHTML =
+            '<svg viewBox="0 0 320 235">' +
+              '<circle cx="160" cy="112" r="84" fill="rgba(251,191,36,0.12)" stroke="' + col + '" stroke-width="3.5"/>' +
+              '<circle cx="160" cy="112" r="66" fill="rgba(255,255,255,0.04)" stroke="var(--svg-grid)" stroke-width="1.5"/>' +
+              '<text x="160" y="96" text-anchor="middle" font-size="24">' + (hasTea ? "⚠️☕" : "🥗🍋") + '</text>' +
+              '<text x="160" y="130" text-anchor="middle" fill="' + col + '" font-size="26" font-weight="900">' + score + '%</text>' +
+              '<text x="160" y="150" text-anchor="middle" fill="currentColor" font-size="11" font-weight="800">खून बढ़ावे के ताकत</text>' +
+              '<text x="160" y="222" text-anchor="middle" fill="' + col + '" font-size="12" font-weight="900">' + (hasTea ? "चाय आयरन रोकत बा!" : "पौष्टिक बिहार थाली") + '</text>' +
+            '</svg>';
+
+          ctrlBox.innerHTML =
+            '<div><span class="badge b-emerald">लैब 4 • बिहार के पोषण थाली</span><h2 style="font-size:1.2rem; margin-top:4px;">🥗 थाली में खाना चुन के देखीं</h2></div>' +
+            '<div class="thali-grid">' +
+              FOODS.map(f => {
+                const sel = labState.thali.includes(f.id);
+                return '<button type="button" class="food-pill ' + (sel ? ("selected" + (f.warn ? " warn" : "")) : "") + '" data-food="' + f.id + '">' + f.label + '</button>';
+              }).join("") +
+            '</div>' +
+            '<div class="callout ' + (hasTea ? "c-danger" : "c-safe") + '"><div class="callout-title">🍲 पोषण नतीजा</div>' + tip + '</div>';
+
+          ctrlBox.querySelectorAll("[data-food]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              SFX.click();
+              const id = btn.getAttribute("data-food");
+              if (labState.thali.includes(id)) labState.thali = labState.thali.filter(x => x !== id);
+              else labState.thali.push(id);
+              renderActiveLab();
+            });
+          });
+        }
+      }
+
+      /* =====================================================================
+         VIEW 3: MYTH-BUSTER VAULT
+         ===================================================================== */
+      function renderVault() {
+        const catVal = document.getElementById("vault-cat-sel").value;
+        const q = document.getElementById("vault-search").value.trim().toLowerCase();
+        const list = VAULT.filter(v => {
+          if (catVal !== "all" && v.cat !== catVal) return false;
+          if (q) {
+            const hay = (v.title + " " + v.myth + " " + v.truth + " " + v.tip + " " + v.cat).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        document.getElementById("vault-count").textContent = list.length + " जरूरी बातें";
+        document.getElementById("vault-grid").innerHTML = list.map(v =>
+          '<article class="vault-card">' +
+            '<div><span class="badge b-gold">🌸 ' + v.cat + '</span></div>' +
+            '<h3 style="font-size:1.05rem; font-weight:900;">' + v.title + '</h3>' +
+            '<div class="callout c-danger"><div class="callout-title">❌ पुरानी भ्रांति (गलत धारणा)</div>' + v.myth + '</div>' +
+            '<div class="callout c-safe"><div class="callout-title">✅ सच्चाई</div>' + v.truth + '</div>' +
+            '<div class="callout c-teal"><div class="callout-title">💡 दीदी खातिर उपाय</div>' + v.tip + '</div>' +
+          '</article>'
+        ).join("");
+      }
+
+      /* =====================================================================
+         VIEW 4: BIRTH PREPAREDNESS CHECKLIST
+         ===================================================================== */
+      function renderPrepList() {
+        document.getElementById("prep-checklist").innerHTML = PREP_ITEMS.map((txt, idx) => {
+          const done = Boolean(app.prepDone[idx]);
+          return '<div class="check-item ' + (done ? "done" : "") + '" data-prep="' + idx + '">' +
+            '<span style="font-size:1.25rem;">' + (done ? "✅" : "⬜") + '</span>' +
+            '<span>' + txt + '</span>' +
+          '</div>';
+        }).join("");
+
+        document.querySelectorAll("[data-prep]").forEach(el => {
+          el.addEventListener("click", () => {
+            SFX.click();
+            const i = el.getAttribute("data-prep");
+            app.prepDone[i] = !app.prepDone[i];
+            saveApp();
+            renderPrepList();
+          });
+        });
+      }
+
+      /* =====================================================================
+         VIEW 5: PRINT VILLAGE AWARENESS POSTER (A4 B&W)
+         ===================================================================== */
+      function doPrintPoster() {
+        const rows = VAULT.slice(0, 10).map(v =>
+          '<tr><td style="width:26%;"><strong>' + v.title + '</strong></td>' +
+          '<td style="width:37%;">❌ ' + v.myth + '</td>' +
+          '<td style="width:37%;">✅ ' + v.truth + '<br/><strong>उपाय:</strong> ' + v.tip + '</td></tr>'
+        ).join("");
+
+        document.getElementById("print-area").innerHTML =
+          '<div class="p-title">सुरक्षित मातृत्व — गोपालगंज, बिहार (जन-जागरूकता पत्र)</div>' +
+          '<div class="p-box">' +
+            '<strong>🚨 गर्भावस्था के 5 बड़े खतरे के लक्षण (तुरंत 102 बुला के अस्पताल जाईं):</strong><br/>' +
+            '1) योनि से थोड़ा भी खून बहना &nbsp;|&nbsp; 2) तेज सिरदर्द, धुंधला दिखना या चेहरा-हाथ में सूजन (हाई बीपी) &nbsp;|&nbsp; 3) तेज बुखार या झटका (चमकी) &nbsp;|&nbsp; 4) पेट में बच्चा के हलचल कम होना &nbsp;|&nbsp; 5) गंभीर कमजोरी / सांस फूलना (Hb &lt; 7)' +
+          '</div>' +
+          '<div class="p-box">' +
+            '<strong>📞 मुफ्त बिहार सरकारी मदद:</strong> <strong>102</strong> (मुफ्त एम्बुलेंस) &nbsp;|&nbsp; <strong>104</strong> (स्वास्थ्य सलाह) &nbsp;|&nbsp; <strong>हर महीने के 9 तारीख (PMSMA)</strong> मुफ्त डॉक्टर जाँच &nbsp;|&nbsp; <strong>JSY</strong> ₹1,400 सहायता &nbsp;|&nbsp; प्रसव के बाद <strong>48 घंटा अस्पताल में रुकीं</strong>!' +
+          '</div>' +
+          '<table class="p-table"><thead><tr><th>विषय</th><th>पुरानी भ्रांति</th><th>सच्चाई और सुरक्षित उपाय</th></tr></thead><tbody>' + rows + '</tbody></table>';
+        window.print();
+      }
+
+      /* =====================================================================
+         NAVIGATION & BOOTSTRAP
+         ===================================================================== */
+      function toggleDrawer(open) {
+        SFX.whoosh();
+        document.getElementById("nav-drawer").classList.toggle("open", open);
+        document.getElementById("drawer-backdrop").classList.toggle("open", open);
+      }
+
+      function switchView(name) {
+        if (name !== "kbc") HOST_VOICE.stop();
+        document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === "view-" + name));
+        document.querySelectorAll(".drawer-item").forEach(b => b.classList.toggle("active", b.getAttribute("data-view") === name));
+        toggleDrawer(false);
+        if (name === "lab") renderActiveLab();
+        if (name === "vault") renderVault();
+        if (name === "emergency") renderPrepList();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function applyTheme(t) {
+        app.theme = t;
+        document.documentElement.setAttribute("data-theme", t);
+        document.getElementById("btn-theme").textContent = t === "dark" ? "☀️" : "🌙";
+        const m = document.getElementById("meta-theme-color");
+        if (m) m.setAttribute("content", t === "dark" ? "#14091d" : "#fffaf2");
+        saveApp();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        loadApp();
+        initFestiveCanvas();
+        applyTheme(app.theme);
+        SFX.setEnabled(app.sound);
+        document.getElementById("btn-sound").textContent = app.sound ? "🔊" : "🔇";
+        document.getElementById("btn-sound").classList.toggle("muted", !app.sound);
+        HOST_VOICE.setEnabled(app.voice !== false);
+        document.getElementById("btn-voice").textContent = app.voice !== false ? "🎙️" : "🔕";
+        document.getElementById("btn-voice").classList.toggle("muted", app.voice === false);
+        updateHUD();
+        prewarmAnchorClips();
+
+        const cats = [...new Set(VAULT.map(v => v.cat))];
+        document.getElementById("vault-cat-sel").innerHTML =
+          '<option value="all">🌸 सभे विषय (14 सच)</option>' +
+          cats.map(c => '<option value="' + c + '">🩺 ' + c + '</option>').join("");
+
+        renderKBCStart();
+        renderActiveLab();
+        renderVault();
+        renderPrepList();
+
+        document.getElementById("btn-menu").addEventListener("click", () => toggleDrawer(true));
+        document.getElementById("btn-drawer-close").addEventListener("click", () => toggleDrawer(false));
+        document.getElementById("drawer-backdrop").addEventListener("click", () => toggleDrawer(false));
+        document.querySelectorAll(".drawer-item").forEach(b => {
+          b.addEventListener("click", () => { SFX.click(); switchView(b.getAttribute("data-view")); });
+        });
+
+        document.getElementById("btn-sound").addEventListener("click", () => {
+          app.sound = !app.sound;
+          SFX.setEnabled(app.sound);
+          const btn = document.getElementById("btn-sound");
+          btn.textContent = app.sound ? "🔊" : "🔇";
+          btn.classList.toggle("muted", !app.sound);
+          saveApp();
+          if (app.sound) SFX.lifeline();
+          showToast(app.sound ? "🔊 साउंड चालू भइल!" : "🔇 साउंड बंद भइल");
+        });
+
+        document.getElementById("btn-voice").addEventListener("click", () => {
+          app.voice = !(app.voice !== false);
+          HOST_VOICE.setEnabled(app.voice);
+          const btn = document.getElementById("btn-voice");
+          btn.textContent = app.voice ? "🎙️" : "🔕";
+          btn.classList.toggle("muted", !app.voice);
+          saveApp();
+          if (app.voice) {
+            HOST_VOICE.speak("प्रणाम दीदी! भोजपुरी-हिंदी एंकर के आवाज़ अब चालू बा।", "Pranaam didi!");
+            showToast("🎙️ भोजपुरी-हिंदी एंकर आवाज़ चालू!");
+          } else {
+            showToast("🔕 एंकर आवाज़ बंद भइल");
+          }
+        });
+
+        document.getElementById("btn-theme").addEventListener("click", () => {
+          SFX.click();
+          applyTheme(app.theme === "dark" ? "light" : "dark");
+        });
+
+        document.getElementById("btn-fs").addEventListener("click", () => {
+          SFX.click();
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen?.().catch(() => showToast("ब्राउज़र फुलस्क्रीन उपयोग करें!"));
+          } else {
+            document.exitFullscreen?.();
+          }
+        });
+
+        document.querySelectorAll("#lab-strip .chip").forEach(c => {
+          c.addEventListener("click", () => {
+            SFX.click();
+            activeLab = c.getAttribute("data-lab");
+            document.querySelectorAll("#lab-strip .chip").forEach(x => x.classList.toggle("active", x === c));
+            renderActiveLab();
+          });
+        });
+
+        document.getElementById("vault-cat-sel").addEventListener("change", () => { SFX.click(); renderVault(); });
+        document.getElementById("vault-search").addEventListener("input", renderVault);
+        document.getElementById("btn-do-print").addEventListener("click", () => { SFX.click(); doPrintPoster(); });
+
+        // Inline 2-tap Reset
+        let resetArmed = false;
+        const resetBtn = document.getElementById("btn-reset-all");
+        resetBtn.addEventListener("click", () => {
+          if (!resetArmed) {
+            resetArmed = true;
+            resetBtn.textContent = "⚠️ पुष्टि खातिर फेर दबाईं";
+            setTimeout(() => { resetArmed = false; resetBtn.textContent = "🔄 स्कोर रीसेट"; }, 3500);
+          } else {
+            resetArmed = false;
+            resetBtn.textContent = "🔄 स्कोर रीसेट";
+            app.bestScore = 0; app.learned = 0; app.prepDone = {};
+            saveApp(); updateHUD(); renderPrepList();
+            showToast("स्कोर रीसेट भइल! नया खेल शुरू करीं!");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
