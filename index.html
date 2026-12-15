@@ -1261,8 +1261,6 @@
          ===================================================================== */
       const HOST_VOICE = (function () {
         const synth = window.speechSynthesis || null;
-        const apiKey = "";
-        const ttsUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + apiKey;
 
         let enabled = true;
         let audioCtx = null;
@@ -1338,51 +1336,59 @@
           if (inflightFetches.has(clean)) return inflightFetches.get(clean);
 
           const fetchPromise = (async () => {
-            const payload = {
-              contents: [{
-                parts: [{
-                  text: "Speak in a very warm, affectionate, respectful, lively, and encouraging Bhojpuri-accented Hindi game-show host voice from Gopalganj Bihar, with gentle humor, deep empathy, and motivation for village women: " + clean
-                }]
-              }],
-              generationConfig: {
-                responseModalities: ["AUDIO"],
-                speechConfig: {
-                  voiceConfig: {
-                    prebuiltVoiceConfig: { voiceName: "Sulafat" }
-                  }
-                }
-              },
-              model: "gemini-2.5-flash-preview-tts"
-            };
+            try {
+              if (!window.__gopalganjAudioManifest) {
+                const mr = await fetch("./audio/audio_manifest.json", { cache: "force-cache" });
+                if (!mr.ok) throw new Error("Audio manifest unavailable");
+                window.__gopalganjAudioManifest = await mr.json();
+              }
+              const manifest = window.__gopalganjAudioManifest;
+              const clips = manifest && Array.isArray(manifest.clips) ? manifest.clips : [];
+              let entry = clips.find(c => cleanText(c.text) === clean);
 
-            const delays = [1000, 2000, 4000];
-            for (let attempt = 0; attempt <= delays.length; attempt++) {
-              try {
-                const res = await fetch(ttsUrl, {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(payload)
-                });
-                if (res.ok) {
-                  const json = await res.json();
-                  const part = json?.candidates?.[0]?.content?.parts?.[0];
-                  const audioData = part?.inlineData?.data;
-                  const mimeType = part?.inlineData?.mimeType;
-                  if (audioData && mimeType && mimeType.indexOf("audio/") === 0) {
-                    const rateMatch = mimeType.match(/rate=(\d+)/);
-                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-                    const pcm16 = new Int16Array(base64ToArrayBuffer(audioData));
-                    const clip = { pcm16, sampleRate };
-                    if (pcmCache.size > 45) pcmCache.delete(pcmCache.keys().next().value);
-                    pcmCache.set(clean, clip);
-                    return clip;
-                  }
+              if (!entry && Array.isArray(KBC_BANK)) {
+                const q = KBC_BANK.find(item => item && item.q && clean.includes(cleanText(item.q)));
+                if (q) entry = clips.find(c => c.key === ("question_" + q.id));
+              }
+              if (!entry && Array.isArray(KBC_BANK)) {
+                const q = KBC_BANK.find(item => item && item.expert && clean.includes(cleanText(item.expert)));
+                if (q) entry = clips.find(c => c.key === ("expert_" + q.id));
+              }
+              if (!entry || !entry.file) return null;
+
+              const response = await fetch("./audio/" + encodeURIComponent(entry.file), { cache: "force-cache" });
+              if (!response.ok) throw new Error("Audio clip unavailable: " + entry.file);
+              const wav = await response.arrayBuffer();
+              const view = new DataView(wav);
+              if (view.getUint32(0, false) !== 0x52494646 || view.getUint32(8, false) !== 0x57415645) {
+                throw new Error("Invalid WAV file: " + entry.file);
+              }
+              let offset = 12, dataOffset = -1, dataSize = 0, sampleRate = 24000, bits = 16, format = 1;
+              while (offset + 8 <= view.byteLength) {
+                const chunkId = view.getUint32(offset, false);
+                const chunkSize = view.getUint32(offset + 4, true);
+                const body = offset + 8;
+                if (chunkId === 0x666d7420) {
+                  format = view.getUint16(body, true);
+                  sampleRate = view.getUint32(body + 4, true);
+                  bits = view.getUint16(body + 14, true);
+                } else if (chunkId === 0x64617461) {
+                  dataOffset = body;
+                  dataSize = chunkSize;
+                  break;
                 }
-                if (res.status !== 429 && res.status < 500) break;
-              } catch (e) {}
-              if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
+                offset = body + chunkSize + (chunkSize % 2);
+              }
+              if (format !== 1 || bits !== 16 || dataOffset < 0) throw new Error("Unsupported WAV encoding: " + entry.file);
+              const pcm16 = new Int16Array(wav.slice(dataOffset, dataOffset + dataSize));
+              const clip = { pcm16, sampleRate };
+              if (pcmCache.size > 90) pcmCache.delete(pcmCache.keys().next().value);
+              pcmCache.set(clean, clip);
+              return clip;
+            } catch (e) {
+              console.warn("Pre-recorded Sulafat audio unavailable; browser voice fallback will be used.", e);
+              return null;
             }
-            return null;
           })();
 
           inflightFetches.set(clean, fetchPromise);
