@@ -1,0 +1,13 @@
+{
+  "name": "Hamaar Parivaar – Family Health Passport",
+  "short_name": "Hamaar Parivaar",
+  "description": "A multilingual family care journey and health-record companion.",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1020",
+  "theme_color": "#101323",
+  "orientation": "portrait-primary",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
